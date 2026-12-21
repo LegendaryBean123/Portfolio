@@ -1,7 +1,10 @@
 # Portfolio
 
 Personal portfolio site for Ishaan Bhakta. Built with Astro, TypeScript and Tailwind CSS;
-hosted on Azure Static Web Apps (main address, deployed by GitHub Actions) and Vercel. See `PROJECT_BRIEF (1).md` for content, decisions and the definition of done.
+hosted on Azure Static Web Apps (main address) and Vercel.
+
+- Live site: https://yellow-rock-01d7e8110.3.azurestaticapps.net
+- Secondary copy: https://portfolio-two-kappa-qc87dzqhcv.vercel.app
 
 ## Commands
 
@@ -18,10 +21,27 @@ hosted on Azure Static Web Apps (main address, deployed by GitHub Actions) and V
 
 ```
 src/
-  components/   Header, Footer, ThemeToggle
-  data/site.ts  Name, pitch, contact links and nav (single source)
-  layouts/      BaseLayout: <head>, theme script, skip link, header/footer
-  pages/        One file per route
-  styles/       global.css: Tailwind + color tokens for dark/light themes
-public/         Static files served as-is (favicon, resume.pdf)
+  components/          Header, Footer, ThemeToggle, ProjectCard, CategoryPage
+  content/projects/    One folder per project: index.md (frontmatter + case study) and its cover image
+  content.config.ts    Schema for the projects collection (a missing field fails the build)
+  data/site.ts         Name, pitch, contact links, nav, skills, experience (single source)
+  layouts/             BaseLayout: <head>, canonical link, theme script, skip link, header/footer
+  lib/projects.ts      Load and sort projects
+  pages/               One file per route; [review].astro is a dev-only design review board
+  styles/              global.css: Tailwind, color tokens for dark/light themes, prose styles
+public/                Static files served as-is (favicon, resume.pdf, staticwebapp.config.json)
+.github/workflows/     CI/CD for Azure Static Web Apps
 ```
+
+## Deployment
+
+- **Azure Static Web Apps (main address).** `.github/workflows/azure-static-web-apps.yml` runs
+  `npm ci`, `npm run lint` and `npm run build` on every pull request and deploys a preview
+  environment, whose URL is posted on the PR and deleted when the PR closes. Every push to `main`
+  runs the same checks and deploys to production. It needs the repo secret
+  `AZURE_STATIC_WEB_APPS_API_TOKEN` (the Static Web App's deployment token).
+  `public/staticwebapp.config.json` sets the 404 page, caching and headers.
+- **Vercel (secondary copy).** Connected to the repo; deploys every push and pull request
+  automatically. Pages carry a canonical link to the Azure address.
+- **Design review.** With `npm run dev` running, open http://localhost:4321/design-review to see
+  every page at phone and desktop widths in both themes. It is never built for production.

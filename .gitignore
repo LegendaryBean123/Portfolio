@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local-only docs (kept on disk, not published)
+AGENTS.md
+PROJECT_BRIEF (1).md
