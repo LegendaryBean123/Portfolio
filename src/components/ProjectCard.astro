@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { categoryLabel, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  /** Heading level for the title, so cards fit the page outline (h2 on lists, h3 under a section). */
+  headingLevel?: 2 | 3;
+  /** Load the cover eagerly; use for the first card on a page, which is likely above the fold. */
+  eager?: boolean;
+}
+
+const { project, headingLevel = 3, eager = false } = Astro.props;
+const { data } = project;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const href = `/projects/${project.id}`;
+---
+
+<!--
+  The whole card is clickable via the title link's ::after overlay (the "stretched link"
+  pattern), so there is only one link per card for screen readers and keyboard users.
+-->
+<article class="group border-border bg-surface hover:border-accent relative grid overflow-hidden rounded-lg border transition-colors sm:grid-cols-[13rem_1fr]">
+  <div class="border-border bg-bg overflow-hidden border-b sm:border-r sm:border-b-0">
+    <Image
+      src={data.cover}
+      alt={data.coverAlt}
+      widths={[320, 640]}
+      sizes="(min-width: 640px) 13rem, 100vw"
+      loading={eager ? 'eager' : 'lazy'}
+      class="aspect-video w-full object-cover object-top sm:aspect-auto sm:h-full"
+    />
+  </div>
+  <div class="flex flex-col gap-3 p-5">
+    <p class="text-muted font-mono text-xs">
+      <span class="text-accent">{categoryLabel[data.category].toLowerCase()}</span>
+      <span aria-hidden="true"> · </span>
+      {data.dates}
+      {data.status === 'in-progress' && (
+        <>
+          <span aria-hidden="true"> · </span>in progress
+        </>
+      )}
+    </p>
+    <Heading class="text-lg leading-snug font-semibold">
+      <a href={href} class="after:absolute after:inset-0 group-hover:underline">
+        {data.title}
+      </a>
+    </Heading>
+    <p class="text-muted text-sm">{data.summary}</p>
+    <ul class="space-y-1 text-sm" aria-label="Headline results">
+      {data.metrics.map((m) => (
+        <li class="flex gap-2">
+          <span class="text-accent font-mono" aria-hidden="true">
+            &gt;
+          </span>
+          <span>{m}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="text-muted mt-auto pt-1 font-mono text-xs">
+      {data.tech.slice(0, 4).join(' · ')}
+      {data.tech.length > 4 && ` +${data.tech.length - 4}`}
+    </p>
+  </div>
+</article>

@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens. Colors are CSS variables so the theme toggle only has to change one
+  attribute (data-theme on <html>). Dark is the default; light overrides it.
+  All text colors meet WCAG AA contrast against --bg and --surface in both themes.
+*/
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --fg: #e6edf3;
+  --muted: #9da7b3;
+  --accent: #3fb950;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --border: #d0d7de;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --accent: #1a7f37;
+}
+
+/* Expose the variables as Tailwind colors: bg-bg, text-fg, text-muted, border-border, etc. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
+/* System font stacks only: no web-font download, which keeps first load fast. */
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+  html {
+    @apply bg-bg text-fg font-sans antialiased;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/*
+  Long-form text on project pages (rendered Markdown). Hand-written instead of the Tailwind
+  typography plugin to avoid an extra dependency. `.not-prose` opts a child out.
+*/
+@layer components {
+  .prose {
+    @apply max-w-none leading-relaxed;
+  }
+  .prose :where(h2):not(:where(.not-prose *)) {
+    @apply mt-10 mb-3 text-xl font-semibold tracking-tight;
+  }
+  .prose :where(h2):not(:where(.not-prose *))::before {
+    content: '## ';
+    @apply text-accent font-mono font-normal;
+  }
+  .prose > :where(h2):first-child {
+    @apply mt-0;
+  }
+  .prose :where(p, ul, ol):not(:where(.not-prose *)) {
+    @apply mb-4;
+  }
+  .prose :where(ul):not(:where(.not-prose, .not-prose *)) {
+    @apply list-disc space-y-2 pl-5 marker:text-muted;
+  }
+  .prose :where(strong):not(:where(.not-prose *)) {
+    @apply text-fg font-semibold;
+  }
+  .prose :where(a):not(:where(.not-prose *)) {
+    @apply text-accent underline;
+  }
+  .prose :where(code):not(:where(.not-prose *)) {
+    @apply bg-surface border-border rounded border px-1 py-0.5 font-mono text-[0.85em];
+  }
+}

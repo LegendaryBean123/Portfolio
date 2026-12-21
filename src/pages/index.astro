@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { contact, sections, site, skills } from '../data/site';
+import { getProjects } from '../lib/projects';
+
+const all = await getProjects();
+const featured = all.filter((p) => p.data.featured);
+const countFor = (category: string) => all.filter((p) => p.data.category === category).length;
+---
+
+<BaseLayout>
+  <section aria-labelledby="hero-heading" class="space-y-5">
+    <p class="text-accent font-mono text-sm">$ whoami</p>
+    <h1 id="hero-heading" class="text-4xl font-bold tracking-tight sm:text-5xl">
+      Hi, I'm {site.name}.
+    </h1>
+    <p class="text-xl">Looking for {site.lookingFor}.</p>
+    <p class="text-muted max-w-2xl">{site.pitch}</p>
+    <ul class="flex flex-wrap gap-3 pt-2 font-mono text-sm">
+      <li>
+        <a
+          href={contact.resume}
+          class="bg-accent text-bg inline-block rounded px-4 py-2 font-semibold no-underline hover:opacity-90"
+        >
+          ./resume.pdf
+        </a>
+      </li>
+      <li>
+        <a
+          href={`mailto:${contact.email}`}
+          class="border-border hover:border-accent inline-block rounded border px-4 py-2 no-underline"
+        >
+          email
+        </a>
+      </li>
+      <li>
+        <a
+          href={contact.github}
+          class="border-border hover:border-accent inline-block rounded border px-4 py-2 no-underline"
+        >
+          github
+        </a>
+      </li>
+      <li>
+        <a
+          href={contact.linkedin}
+          class="border-border hover:border-accent inline-block rounded border px-4 py-2 no-underline"
+        >
+          linkedin
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="featured-heading" class="mt-16">
+    <h2 id="featured-heading" class="font-mono text-sm">
+      <span class="text-accent">##</span> featured projects
+    </h2>
+    <ul class="mt-5 space-y-6">
+      {featured.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="sections-heading" class="mt-16">
+    <h2 id="sections-heading" class="font-mono text-sm">
+      <span class="text-accent">##</span> browse by area
+    </h2>
+    <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+      {sections.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            class="border-border bg-surface hover:border-accent block h-full rounded-lg border p-4 no-underline transition-colors"
+          >
+            <span class="text-accent font-mono text-sm">{s.href}</span>
+            <span class="mt-1 block font-semibold">{s.title}</span>
+            <span class="text-muted mt-1 block text-sm">{s.blurb}</span>
+            <span class="text-muted mt-3 block font-mono text-xs">
+              {countFor(s.category)} project{countFor(s.category) === 1 ? '' : 's'} →
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills-heading" class="mt-16">
+    <h2 id="skills-heading" class="font-mono text-sm">
+      <span class="text-accent">##</span> skills
+    </h2>
+    <dl class="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-[10rem_1fr]">
+      {skills.map((s) => (
+        <>
+          <dt class="text-muted font-mono text-sm">{s.group}</dt>
+          <dd class="-mt-3 sm:mt-0">{s.items.join(' · ')}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="contact-heading" class="border-border mt-16 rounded-lg border p-6">
+    <h2 id="contact-heading" class="font-mono text-sm">
+      <span class="text-accent">##</span> contact
+    </h2>
+    <p class="mt-3">
+      The fastest way to reach me is email:{' '}
+      <a href={`mailto:${contact.email}`} class="text-accent underline">
+        {contact.email}
+      </a>
+    </p>
+    <p class="text-muted mt-2 text-sm">
+      Or see the{' '}
+      <a href="/about" class="underline">
+        about page
+      </a>{' '}
+      for my experience and resume.
+    </p>
+  </section>
+</BaseLayout>

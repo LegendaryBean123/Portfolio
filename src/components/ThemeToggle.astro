@@ -1,0 +1,38 @@
+---
+// Dark/light toggle. The server renders the label for the default (dark) theme;
+// the script corrects it on load if the visitor saved light mode.
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Switch to light theme"
+  class="border-border text-muted hover:text-fg cursor-pointer rounded border px-2 py-0.5 font-mono text-xs"
+>
+  light
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle');
+
+  function render() {
+    if (!button) return;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    button.textContent = next;
+    button.setAttribute('aria-label', `Switch to ${next} theme`);
+  }
+
+  button?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage blocked: the toggle still works for this page view.
+    }
+    render();
+  });
+
+  render();
+</script>

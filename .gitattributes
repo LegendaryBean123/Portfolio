@@ -1,0 +1,6 @@
+# Keep LF line endings everywhere so Prettier (which expects LF) passes on Windows checkouts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary

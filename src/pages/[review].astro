@@ -1,0 +1,317 @@
+---
+/*
+  Design review board: every page of the site at phone and desktop width, in dark and/or light
+  theme, plus the design tokens and a review checklist. Open http://localhost:4321/design-review
+  while `astro dev` is running.
+
+  DEV ONLY. This is a dynamic route whose getStaticPaths returns no paths in a production build,
+  so `npm run build` never emits it and it can never reach the live site. (A plain
+  design-review.astro file would be built and deployed like any other page.)
+*/
+import '../styles/global.css';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../lib/projects';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { review: 'design-review' } }] : [];
+}
+
+const projects = await getProjects();
+const routes = [
+  { path: '/', label: 'Home' },
+  { path: '/ai', label: 'AI / ML' },
+  { path: '/quant', label: 'Quant' },
+  { path: '/games', label: 'Games' },
+  { path: '/about', label: 'About' },
+  ...projects.map((p) => ({ path: `/projects/${p.id}`, label: `Project: ${p.data.title}` })),
+  { path: '/this-page-does-not-exist', label: '404' },
+];
+
+const tokens = ['bg', 'surface', 'border', 'fg', 'muted', 'accent'];
+const checklist = [
+  'In 30 seconds on a phone I can tell the role sought, what he can do, and which project to open first.',
+  'The hero, featured projects and contact are visible without hunting.',
+  'Headline numbers on cards are readable and not crowded.',
+  'Project pages read Problem → Approach → Results → What I learned → Tech → Links.',
+  'Dark and light themes both look intentional (contrast, accent green, figure backgrounds).',
+  'The terminal touch ($ prompts, ## headings, monospace) feels light, not gimmicky.',
+  'Nothing overflows or wraps awkwardly at 375 px.',
+  'Spacing and type sizes feel consistent from page to page.',
+];
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Design review | dev only</title>
+    <style>
+      /* Desktop frames are 1280 px wide, shown at half size. */
+      .desk-wrap {
+        width: 640px;
+        overflow: hidden;
+      }
+      .desk-wrap iframe {
+        width: 1280px;
+        transform: scale(0.5);
+        transform-origin: top left;
+      }
+      .phone-wrap iframe {
+        width: 375px;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        height: 900px;
+        background: var(--bg);
+      }
+      [data-hide-phone] .phone-col,
+      [data-hide-desk] .desk-col {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <header class="border-border bg-surface sticky top-0 z-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-5 py-3 font-mono text-sm">
+      <strong>
+        <span class="text-accent">$</span> design-review
+      </strong>
+      <fieldset class="flex items-center gap-2">
+        <legend class="sr-only">Theme</legend>
+        <span class="text-muted">theme</span>
+        <label>
+          <input type="radio" name="theme" value="dark" checked /> dark
+        </label>
+        <label>
+          <input type="radio" name="theme" value="light" /> light
+        </label>
+        <label>
+          <input type="radio" name="theme" value="both" /> side by side
+        </label>
+      </fieldset>
+      <fieldset class="flex items-center gap-2">
+        <legend class="sr-only">Widths</legend>
+        <span class="text-muted">show</span>
+        <label>
+          <input type="checkbox" id="show-phone" checked /> phone 375
+        </label>
+        <label>
+          <input type="checkbox" id="show-desk" checked /> desktop 1280
+        </label>
+      </fieldset>
+      <label class="flex items-center gap-2">
+        <span class="text-muted">jump to</span>
+        <select id="jump" class="border-border bg-bg rounded border px-1 py-0.5">
+          <option value="#tokens">Tokens & components</option>
+          <option value="#checklist">Checklist</option>
+          {routes.map((r) => (
+            <option value={`#r-${r.path}`}>{r.label}</option>
+          ))}
+        </select>
+      </label>
+    </header>
+
+    <main class="space-y-14 px-5 py-8">
+      <section id="tokens" class="max-w-5xl">
+        <h2 class="font-mono text-sm">
+          <span class="text-accent">##</span> tokens & components
+        </h2>
+        <p class="text-muted mt-1 text-sm">
+          These follow this board's own theme (toggle above). Edit them in{' '}
+          <code>src/styles/global.css</code>.
+        </p>
+        <ul class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
+          {tokens.map((t) => (
+            <li class="border-border overflow-hidden rounded border text-xs">
+              <div class="h-14" style={`background: var(--${t})`} />
+              <p class="p-2 font-mono">
+                --{t}
+                <br />
+                <span class="text-muted" data-token={t} />
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <div class="space-y-2">
+            <p class="text-accent font-mono text-sm">$ whoami</p>
+            <p class="text-5xl font-bold tracking-tight">Heading 5xl</p>
+            <p class="text-3xl font-bold tracking-tight">Heading 3xl</p>
+            <p class="text-xl">Body xl: role line</p>
+            <p>Body base: the quick brown fox jumps over the lazy dog.</p>
+            <p class="text-muted text-sm">Muted sm: secondary text and summaries.</p>
+            <p class="text-muted font-mono text-xs">mono xs · meta · tech list</p>
+            <div class="flex flex-wrap gap-3 pt-2 font-mono text-sm">
+              <span class="bg-accent text-bg rounded px-4 py-2 font-semibold">primary</span>
+              <span class="border-border rounded border px-4 py-2">secondary</span>
+            </div>
+          </div>
+          <div>{projects[0] && <ProjectCard project={projects[0]} />}</div>
+        </div>
+      </section>
+
+      <section id="checklist" class="max-w-3xl">
+        <h2 class="font-mono text-sm">
+          <span class="text-accent">##</span> review checklist
+        </h2>
+        <p class="text-muted mt-1 text-sm">
+          Ticks and notes are saved in this browser. "Copy notes" puts them on the clipboard so you
+          can paste them back to Claude.
+        </p>
+        <ul class="mt-4 space-y-2">
+          {checklist.map((item, i) => (
+            <li>
+              <label class="flex gap-2">
+                <input type="checkbox" data-check={i} class="mt-1" />
+                <span>{item}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <label class="mt-4 block">
+          <span class="text-muted font-mono text-xs">notes (what to change, per page)</span>
+          <textarea
+            id="notes"
+            rows="5"
+            class="border-border bg-surface mt-1 w-full rounded border p-2 text-sm"
+            placeholder="e.g. Home: hero feels too tall on phone. Project pages: make the cover smaller."
+          ></textarea>
+        </label>
+        <button
+          id="copy"
+          type="button"
+          class="bg-accent text-bg mt-2 cursor-pointer rounded px-3 py-1.5 font-mono text-sm font-semibold"
+        >
+          copy notes
+        </button>
+      </section>
+
+      {routes.map((r) => (
+        <section id={`r-${r.path}`} class="border-border border-t pt-6">
+          <h2 class="flex flex-wrap items-baseline gap-3">
+            <span class="font-semibold">{r.label}</span>
+            <a href={r.path} target="_blank" class="text-accent font-mono text-sm underline">
+              {r.path} ↗
+            </a>
+          </h2>
+          <div class="mt-4 flex flex-col gap-6">
+            {['dark', 'light'].map((theme) => (
+              <div class="theme-row flex flex-wrap items-start gap-6" data-theme-row={theme}>
+                <div class="phone-col">
+                  <p class="text-muted mb-1 font-mono text-xs">375 · {theme}</p>
+                  <div class="phone-wrap border-border rounded border">
+                    <iframe
+                      src={r.path}
+                      data-theme={theme}
+                      loading="lazy"
+                      title={`${r.label}, phone, ${theme}`}
+                    />
+                  </div>
+                </div>
+                <div class="desk-col">
+                  <p class="text-muted mb-1 font-mono text-xs">1280 · {theme} (50%)</p>
+                  <div class="desk-wrap border-border rounded border">
+                    <iframe
+                      src={r.path}
+                      data-theme={theme}
+                      loading="lazy"
+                      title={`${r.label}, desktop, ${theme}`}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const frames = [...document.querySelectorAll<HTMLIFrameElement>('iframe')];
+
+      // Each frame is same-origin, so we can set its theme directly and size it to its full
+      // content height (a "full-page screenshot") without changing any site code.
+      function fit(frame: HTMLIFrameElement) {
+        const doc = frame.contentDocument;
+        if (!doc?.documentElement) return;
+        doc.documentElement.dataset.theme = frame.dataset.theme;
+        const h = doc.documentElement.scrollHeight;
+        frame.style.height = `${h}px`;
+        const wrap = frame.parentElement;
+        if (wrap?.classList.contains('desk-wrap')) wrap.style.height = `${h / 2}px`;
+      }
+      frames.forEach((f) => {
+        f.addEventListener('load', () => {
+          fit(f);
+          // Images load after the document; refit once they have.
+          setTimeout(() => fit(f), 600);
+        });
+      });
+
+      // Theme: one row per theme; "both" shows dark and light rows together.
+      function applyTheme(value: string) {
+        root.dataset.theme = value === 'light' ? 'light' : 'dark';
+        document.querySelectorAll<HTMLElement>('.theme-row').forEach((row) => {
+          row.hidden = value !== 'both' && row.dataset.themeRow !== value;
+        });
+        readTokens();
+      }
+      document.querySelectorAll<HTMLInputElement>('input[name=theme]').forEach((input) => {
+        input.addEventListener('change', () => applyTheme(input.value));
+      });
+
+      const showPhone = document.getElementById('show-phone') as HTMLInputElement;
+      const showDesk = document.getElementById('show-desk') as HTMLInputElement;
+      function applyWidths() {
+        document.body.toggleAttribute('data-hide-phone', !showPhone.checked);
+        document.body.toggleAttribute('data-hide-desk', !showDesk.checked);
+      }
+      showPhone.addEventListener('change', applyWidths);
+      showDesk.addEventListener('change', applyWidths);
+
+      document.getElementById('jump')?.addEventListener('change', (e) => {
+        const id = (e.target as HTMLSelectElement).value.slice(1);
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      function readTokens() {
+        const styles = getComputedStyle(root);
+        document.querySelectorAll<HTMLElement>('[data-token]').forEach((el) => {
+          el.textContent = styles.getPropertyValue(`--${el.dataset.token}`).trim();
+        });
+      }
+
+      // Checklist and notes persist in localStorage.
+      const KEY = 'design-review';
+      const notes = document.getElementById('notes') as HTMLTextAreaElement;
+      const checks = [...document.querySelectorAll<HTMLInputElement>('[data-check]')];
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+      notes.value = saved.notes ?? '';
+      checks.forEach((c) => (c.checked = !!saved.checks?.[c.dataset.check!]));
+      function save() {
+        const state = {
+          notes: notes.value,
+          checks: Object.fromEntries(checks.map((c) => [c.dataset.check, c.checked])),
+        };
+        localStorage.setItem(KEY, JSON.stringify(state));
+      }
+      notes.addEventListener('input', save);
+      checks.forEach((c) => c.addEventListener('change', save));
+
+      document.getElementById('copy')?.addEventListener('click', async (e) => {
+        const lines = checks.map(
+          (c) => `[${c.checked ? 'x' : ' '}] ${c.closest('label')?.textContent?.trim()}`,
+        );
+        const text = `Design review notes\n\n${lines.join('\n')}\n\nNotes:\n${notes.value}`;
+        await navigator.clipboard.writeText(text);
+        (e.target as HTMLButtonElement).textContent = 'copied';
+      });
+
+      applyTheme('dark');
+      applyWidths();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activities, contact, education, experience, site } from '../data/site';
+---
+
+<BaseLayout title="About" description={`About ${site.name}: experience, education and contact.`}>
+  <p class="text-accent font-mono text-sm">$ cat about.md</p>
+  <h1 class="mt-2 text-3xl font-bold tracking-tight">About</h1>
+  <p class="mt-4 text-lg">
+    Computer science-track freshman at Texas A&amp;M who has shipped C#/.NET code at an Azure
+    startup since high school, starting each feature by talking to its users. I build ML models and
+    web tools, and took two Harvard courses in one summer.
+  </p>
+  <!-- TODO: add relocation/remote preference and internship season once decided (brief section 1). -->
+  <p class="text-muted mt-3">
+    Based in Galveston, TX (home: Frisco, TX). Looking for {site.lookingFor}.
+  </p>
+  <ul class="mt-6 flex flex-wrap gap-3 font-mono text-sm">
+    <li>
+      <a
+        href={contact.resume}
+        download="Ishaan_Bhakta_Resume.pdf"
+        class="bg-accent text-bg inline-block rounded px-4 py-2 font-semibold no-underline hover:opacity-90"
+      >
+        $ ./download_resume.sh
+      </a>
+    </li>
+    <li>
+      <a
+        href={`mailto:${contact.email}`}
+        class="border-border hover:border-accent inline-block rounded border px-4 py-2 no-underline"
+      >
+        {contact.email}
+      </a>
+    </li>
+  </ul>
+
+  <section aria-labelledby="exp-heading" class="mt-14">
+    <h2 id="exp-heading" class="font-mono text-sm">
+      <span class="text-accent">##</span> experience
+    </h2>
+    <ol class="mt-5 space-y-8">
+      {experience.map((job) => (
+        <li>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 class="font-semibold">
+              {job.title}, {job.org}
+            </h3>
+            <p class="text-muted font-mono text-xs">{job.dates}</p>
+          </div>
+          <p class="text-muted text-sm">{job.where}</p>
+          <ul class="marker:text-muted mt-2 list-disc space-y-1 pl-5">
+            {job.points.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="edu-heading" class="mt-14">
+    <h2 id="edu-heading" class="font-mono text-sm">
+      <span class="text-accent">##</span> education
+    </h2>
+    <ol class="mt-5 space-y-8">
+      {education.map((e) => (
+        <li>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 class="font-semibold">{e.school}</h3>
+            <p class="text-muted font-mono text-xs">{e.dates}</p>
+          </div>
+          <p class="text-muted text-sm">{e.detail}</p>
+          {e.points.length > 0 && (
+            <ul class="marker:text-muted mt-2 list-disc space-y-1 pl-5">
+              {e.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="act-heading" class="mt-14">
+    <h2 id="act-heading" class="font-mono text-sm">
+      <span class="text-accent">##</span> work and activities
+    </h2>
+    <ul class="marker:text-muted mt-5 list-disc space-y-2 pl-5">
+      {activities.map((a) => (
+        <li>{a}</li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

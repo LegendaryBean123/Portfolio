@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { getProjects, type Category } from '../lib/projects';
+import { sections } from '../data/site';
+
+interface Props {
+  category: Exclude<Category, 'misc'>;
+}
+
+const { category } = Astro.props;
+const section = sections.find((s) => s.category === category)!;
+const projects = await getProjects(category);
+---
+
+<BaseLayout title={section.title} description={section.blurb}>
+  <p class="text-accent font-mono text-sm">$ ls ~/{category}</p>
+  <h1 class="mt-2 text-3xl font-bold tracking-tight">{section.title}</h1>
+  <p class="text-muted mt-3">{section.blurb}</p>
+  <slot />
+  <ul class="mt-10 space-y-6">
+    {projects.map((project, i) => (
+      <li>
+        <ProjectCard project={project} headingLevel={2} eager={i === 0} />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

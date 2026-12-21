@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found">
+  <p class="text-accent font-mono text-sm">$ cd {Astro.url.pathname}</p>
+  <h1 class="mt-2 text-3xl font-bold tracking-tight">404: no such page</h1>
+  <p class="text-muted mt-4">
+    <a href="/" class="text-accent underline">
+      Go back home
+    </a>
+  </p>
+</BaseLayout>
