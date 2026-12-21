@@ -22,6 +22,12 @@ const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!--
+      The site is served from two hosts (Azure and Vercel). The canonical link tells search
+      engines that the Azure address (`site` in astro.config.mjs) is the real one, so the
+      copies are not treated as duplicate content.
+    -->
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="generator" content={Astro.generator} />
     <!--
       Runs before the page paints so a saved light-mode preference does not flash dark first.

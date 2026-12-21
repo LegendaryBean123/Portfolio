@@ -1,7 +1,7 @@
 # Portfolio
 
 Personal portfolio site for Ishaan Bhakta. Built with Astro, TypeScript and Tailwind CSS;
-hosted on Vercel. See `PROJECT_BRIEF (1).md` for content, decisions and the definition of done.
+hosted on Azure Static Web Apps (main address, deployed by GitHub Actions) and Vercel. See `PROJECT_BRIEF (1).md` for content, decisions and the definition of done.
 
 ## Commands
 
