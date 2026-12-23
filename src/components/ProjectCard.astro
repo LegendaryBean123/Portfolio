@@ -13,6 +13,8 @@ interface Props {
 const { project, headingLevel = 3, eager = false } = Astro.props;
 const { data } = project;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
+// The first metric is the result the headline already states (see content.config.ts).
+const supportingMetrics = data.metrics.slice(1);
 const href = `/projects/${project.id}`;
 ---
 
@@ -44,12 +46,13 @@ const href = `/projects/${project.id}`;
     </p>
     <Heading class="text-lg leading-snug font-semibold">
       <a href={href} class="after:absolute after:inset-0 group-hover:underline">
-        {data.title}
+        {data.headline}
       </a>
     </Heading>
+    <p class="font-mono text-sm">{data.title}</p>
     <p class="text-muted text-sm">{data.summary}</p>
-    <ul class="space-y-1 text-sm" aria-label="Headline results">
-      {data.metrics.map((m) => (
+    <ul class="space-y-1 text-sm" aria-label="More results">
+      {supportingMetrics.map((m) => (
         <li class="flex gap-2">
           <span class="text-accent font-mono" aria-hidden="true">
             &gt;

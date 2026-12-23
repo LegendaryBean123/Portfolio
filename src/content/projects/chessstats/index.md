@@ -1,5 +1,6 @@
 ---
 title: chessstats
+headline: See which openings any chess.com player wins with, right in the browser
 slug: chessstats
 category: games
 summary: Statistics for any chess.com player (openings, how games end, clock use, rating trends), available as a CLI, a web report, a desktop app and a static site.

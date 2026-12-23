@@ -1,5 +1,6 @@
 ---
 title: Houston Ship Channel vessel screening
+headline: Masking busy berths cut false loitering alarms in ship-tracking data by 94%
 slug: houston-ais
 category: ai
 summary: A reproducible, rule-based pipeline that rebuilds vessel trajectories from one month of public AIS data and flags candidate anomalies in three physically interpretable categories.
@@ -10,9 +11,9 @@ role: Solo project
 dates: Aug 2026
 tech: [Python, NumPy, SQLite, Shapely, Folium / Leaflet, pytest, GitHub Pages]
 metrics:
+  - Empirical berth mask cut false loitering events by 94%
   - 14.4M position reports from 1,680 vessels, rebuilt into trajectories
   - 4,288 candidate events across 700 vessels from three physics-based rules
-  - Empirical berth mask cut false loitering events by 94%
 repo: https://github.com/LegendaryBean123/houston-ais-anomaly-detection
 demo: https://legendarybean123.github.io/houston-ais-anomaly-detection/
 video: null
@@ -64,7 +65,7 @@ model against, and transparent rules let a reviewer see exactly why each event w
 ## What I learned
 
 The biggest lesson from this project was how to do honest analysis when there is no ground truth:
-nobody labels which ships are behaving suspiciously, so I couldn't train a model or measure accuracy
+nobody labels which ships are behaving unusually, so I couldn't train a model or measure accuracy
 the usual way. I chose transparent rules over machine learning because a rule like "this vessel
 covered 61 km in 10 seconds" can be checked by hand, while an anomaly score of 0.93 can't. I then
 validated the rules in other ways. I injected 50 fake anomalies per rule into clean tracks and
@@ -80,5 +81,5 @@ The step I'm proudest of is the berth mask. Ships tied up at private docks kept 
 "loitering," so I divided the bay into 200 m cells and masked the cells used by five or more
 different vessels, which removed 94% of the false alarms without needing any outside map data. I
 also learned to report limits openly: 85% of the gap detections looked like a receiver outage
-rather than ships going dark, and one rule could never fire at all because of how course data is
+rather than vessel behaviour, and one rule could never fire at all because of how course data is
 recorded. Both are stated in the results instead of hidden.

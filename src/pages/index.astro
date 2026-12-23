@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { contact, sections, site, skills } from '../data/site';
+import { contact, experience, sections, site, skills } from '../data/site';
 import { getProjects } from '../lib/projects';
 
 const all = await getProjects();
@@ -16,6 +16,7 @@ const countFor = (category: string) => all.filter((p) => p.data.category === cat
       Hi, I'm {site.name}.
     </h1>
     <p class="text-xl">Looking for {site.lookingFor}.</p>
+    <p class="font-mono text-sm">{site.availability}</p>
     <p class="text-muted max-w-2xl">{site.pitch}</p>
     <ul class="flex flex-wrap gap-3 pt-2 font-mono text-sm">
       <li>
@@ -51,6 +52,31 @@ const countFor = (category: string) => all.filter((p) => p.data.category === cat
         </a>
       </li>
     </ul>
+  </section>
+
+  <section aria-labelledby="experience-heading" class="mt-16">
+    <h2 id="experience-heading" class="font-mono text-sm">
+      <span class="text-accent">##</span> experience
+    </h2>
+    <!-- Only the lead point of each job; the About page has the rest. -->
+    <ol class="mt-5 space-y-6">
+      {experience.map((job) => (
+        <li>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 class="font-semibold">
+              {job.title}, {job.org}
+            </h3>
+            <p class="text-muted font-mono text-xs">{job.dates}</p>
+          </div>
+          <p class="text-muted mt-1 text-sm">{job.points[0]}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-5 font-mono text-sm">
+      <a href="/about#experience" class="text-accent hover:underline">
+        full experience →
+      </a>
+    </p>
   </section>
 
   <section aria-labelledby="featured-heading" class="mt-16">

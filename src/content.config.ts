@@ -11,6 +11,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // The main finding in one line; project cards lead with it.
+      headline: z.string(),
       slug: z.string(),
       category: z.enum(['ai', 'games', 'quant', 'misc']),
       summary: z.string(),
@@ -21,6 +23,7 @@ const projects = defineCollection({
       role: z.string(),
       dates: z.string(),
       tech: z.array(z.string()).min(1),
+      // Put the result that `headline` states first: cards skip it to avoid repeating themselves.
       metrics: z.array(z.string()).min(1),
       repo: z.url(),
       demo: z.url().nullable(),

@@ -1,5 +1,6 @@
 ---
 title: Financial market & risk dashboard
+headline: Long-term bonds fell 48% from 2020 to 2023, a bigger drop than any stock fund compared
 slug: market-risk-dashboard
 category: quant
 summary: An interactive dashboard comparing the return and risk of six ETFs with the S&P 500 over the past decade.
@@ -10,17 +11,17 @@ role: Solo project
 dates: Dec 2026
 tech: [Python, pandas, NumPy, yfinance, Streamlit, Plotly, pytest]
 metrics:
-  - QQQ had the highest return and best Sharpe ratio (0.78), Jan 2016 – Dec 2026
   - TLT, the long-bond fund, had the worst drawdown (−48%)
+  - QQQ had the highest return and best Sharpe ratio (0.78), Jan 2016 – Dec 2026
   - Bonds stopped hedging stocks in 2022
 repo: https://github.com/LegendaryBean123/Quant
 demo: https://financialdashboard-jjtsqc3nqnzpk66dxp5m9a.streamlit.app/
 video: null
 cover: ./cover.jpeg
 coverAlt: Dashboard overview showing headline cards for highest return (QQQ), worst drawdown (TLT) and best Sharpe ratio, above a cumulative return chart for seven funds from 2016 to 2026.
-status: in-progress
-next:
-  - Finish the repo cleanup (README placeholders, license, committed cache files).
+status: complete
+# TODO: add a real feature idea. The section stays hidden while this is empty.
+next: []
 ---
 
 ## Problem
