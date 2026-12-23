@@ -3,7 +3,7 @@
 Personal portfolio site for Ishaan Bhakta. Built with Astro, TypeScript and Tailwind CSS;
 hosted on Azure Static Web Apps (main address) and Vercel.
 
-- Live site: https://yellow-rock-01d7e8110.3.azurestaticapps.net
+- Live site: https://ibhakta.com
 - Secondary copy: https://portfolio-two-kappa-qc87dzqhcv.vercel.app
 
 ## Commands
