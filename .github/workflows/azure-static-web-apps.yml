@@ -23,9 +23,11 @@ permissions:
   contents: read
   pull-requests: write # lets the Azure action comment the preview URL on PRs
 
-# Only one deploy per branch at a time; a newer push cancels an older run.
+# One run at a time per PR, and one at a time for production; a newer run cancels an older one.
+# The event name and PR number keep the two apart: when a PR is merged, github.ref is main for
+# both the preview cleanup and the production deploy, so github.ref alone lets one cancel the other.
 concurrency:
-  group: azure-swa-${{ github.ref }}
+  group: azure-swa-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
