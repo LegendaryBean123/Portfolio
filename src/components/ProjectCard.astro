@@ -20,7 +20,9 @@ const href = `/projects/${project.id}`;
 
 <!--
   The whole card is clickable via the title link's ::after overlay (the "stretched link"
-  pattern), so there is only one link per card for screen readers and keyboard users.
+  pattern), so screen readers and keyboard users get one link to the project, not several. The
+  demo button is the only other link; `relative z-10` lifts it above the overlay so it gets its
+  own clicks.
 -->
 <article class="group border-border bg-surface hover:border-accent relative grid overflow-hidden rounded-lg border transition-colors sm:grid-cols-[13rem_1fr]">
   <div class="border-border bg-bg overflow-hidden border-b sm:border-r sm:border-b-0">
@@ -65,5 +67,16 @@ const href = `/projects/${project.id}`;
       {data.tech.slice(0, 4).join(' · ')}
       {data.tech.length > 4 && ` +${data.tech.length - 4}`}
     </p>
+    {data.demo && (
+      <p class="font-mono text-sm">
+        <a
+          href={data.demo}
+          aria-label={`Live demo: ${data.title}`}
+          class="border-accent text-accent hover:bg-accent hover:text-bg relative z-10 inline-block rounded border px-3 py-1.5 no-underline transition-colors"
+        >
+          live demo ↗
+        </a>
+      </p>
+    )}
   </div>
 </article>
