@@ -19,7 +19,7 @@ demo: https://financialdashboard-jjtsqc3nqnzpk66dxp5m9a.streamlit.app/
 video: null
 cover: ./cover.jpeg
 coverAlt: Dashboard overview showing headline cards for highest return (QQQ), worst drawdown (TLT) and best Sharpe ratio, above a cumulative return chart for seven funds from 2016 to 2026.
-status: in-progress
+status: complete
 # TODO: add a real feature idea. The section stays hidden while this is empty.
 next: []
 ---
