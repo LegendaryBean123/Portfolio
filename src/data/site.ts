@@ -3,10 +3,10 @@
 
 export const site = {
   name: 'Ishaan Bhakta',
-  // TODO: add the internship season (e.g. "Summer 2027") once decided (brief section 1).
   role: 'Software engineering, AI and ML internships',
   // Same as `role`, for mid-sentence use ("Looking for ..."), keeping "AI" and "ML" capitalised.
   lookingFor: 'software engineering, AI and ML internships',
+  availability: 'Available any time, mainly summer 2027. Open to relocation and remote work.',
   pitch:
     'Computer science-track freshman at Texas A&M who has shipped C#/.NET code at an Azure startup since high school, and builds ML models and web tools.',
   description:

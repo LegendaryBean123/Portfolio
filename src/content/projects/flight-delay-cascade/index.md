@@ -1,5 +1,6 @@
 ---
 title: U.S. flight delay cascade analysis
+headline: About 35% of 2025 U.S. departure-delay minutes came from the same plane's previous flight
 slug: flight-delay-cascade
 category: ai
 summary: How much of U.S. flight delay is genuine disruption, and how much is cascade delay inherited from the aircraft's previous leg?
@@ -10,8 +11,8 @@ role: Solo project
 dates: Aug 2026
 tech: [Python, SQL, DuckDB, Polars, Parquet, scikit-learn, LightGBM, matplotlib, pytest]
 metrics:
-  - 7.0M U.S. domestic flights from 2025 analysed
   - About 35% of departure-delay minutes inherited from the previous leg
+  - 7.0M U.S. domestic flights from 2025 analysed
   - Incoming-aircraft features raised ROC AUC from 0.65 to 0.81
 repo: https://github.com/LegendaryBean123/AirlineSQLProject
 demo: null
