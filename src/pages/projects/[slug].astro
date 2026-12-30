@@ -94,7 +94,8 @@ const nextItems = data.next;
         widths={[480, 768, 1200]}
         sizes="(min-width: 768px) 720px, 100vw"
         loading="eager"
-        class="border-border w-full rounded-lg border bg-white"
+        style={`view-transition-name: cover-${project.id}`}
+        class="project-cover border-border w-full rounded-lg border bg-white"
       />
     </figure>
 

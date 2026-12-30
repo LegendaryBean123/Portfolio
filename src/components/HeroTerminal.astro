@@ -1,0 +1,84 @@
+---
+// Interactive prompt for the home-page hero. Behaviour is in scripts/terminal.ts; its content
+// comes from the same data as the rest of the site, so there is nothing extra to keep in sync.
+import { contact, experience, nav, skills } from '../data/site';
+import { getProjects } from '../lib/projects';
+import type { TerminalData } from '../scripts/terminal';
+
+const projects = await getProjects();
+const data: TerminalData = {
+  projects: projects.map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    headline: p.data.headline,
+  })),
+  pages: nav.map((n) => n.label),
+  skills: skills.map(({ group, items }) => ({ group, items })),
+  experience: experience.map(({ title, org, dates }) => ({ title, org, dates })),
+  links: contact,
+};
+const shortcuts = ['projects', 'experience', 'skills', 'theme', 'help'];
+---
+
+<div
+  id="hero-terminal"
+  role="group"
+  aria-label="Interactive terminal"
+  data-terminal={JSON.stringify(data)}
+  class="border-border bg-surface rounded-lg border font-mono text-sm"
+>
+  <div
+    data-output
+    role="log"
+    aria-label="Terminal output"
+    tabindex="0"
+    class="max-h-64 space-y-1 overflow-y-auto px-4 pt-4 break-words whitespace-pre-wrap"
+  >
+    <p class="text-muted">Type a command or tap one below. Tab completes, ↑ repeats.</p>
+  </div>
+  <form class="flex items-center gap-2 px-4 py-3">
+    <label for="terminal-input" class="text-accent">
+      <span aria-hidden="true">$</span>
+      <span class="sr-only">Command</span>
+    </label>
+    <!-- 16px text on phones: iOS Safari zooms the page when a smaller input gets focus. -->
+    <input
+      id="terminal-input"
+      type="text"
+      placeholder="open houston-ais"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      enterkeyhint="go"
+      class="placeholder:text-muted caret-accent min-w-0 flex-1 rounded bg-transparent px-1 py-1 text-base sm:text-sm"
+    />
+  </form>
+  <ul class="border-border flex flex-wrap gap-2 border-t px-4 py-3" aria-label="Quick commands">
+    {shortcuts.map((name) => (
+      <li>
+        <button
+          type="button"
+          data-command={name}
+          class="border-border hover:border-accent cursor-pointer rounded border px-2.5 py-1 text-xs"
+        >
+          {name}
+        </button>
+      </li>
+    ))}
+  </ul>
+</div>
+<!-- Without JavaScript the prompt cannot work, so hide it; the links above it still do. -->
+<noscript>
+  <style is:inline>
+    #hero-terminal {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { startTerminal } from '../scripts/terminal';
+
+  const root = document.getElementById('hero-terminal');
+  if (root) startTerminal(root);
+</script>
