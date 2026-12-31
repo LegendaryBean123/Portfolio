@@ -96,13 +96,8 @@
   Page transitions, in CSS only. Browsers that support cross-document view transitions fade
   between pages; the rest load pages normally. A project's cover has the same
   view-transition-name on its card and on its project page, so it grows from one into the other.
+  The rule that turns transitions on is inline in BaseLayout.astro, which explains why.
 */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
 .project-cover {
   view-transition-class: project-cover;
 }

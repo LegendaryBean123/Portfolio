@@ -44,6 +44,18 @@ const shareImage = new URL('/og.png', Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
     <!--
+      Turns on page transitions (styled in global.css). Inline because the browser decides whether
+      to animate as the new page arrives; from the external stylesheet, the rule was often read
+      too late and the transition was skipped.
+    -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <!--
       Runs before the page paints so a saved light-mode preference does not flash dark first.
       is:inline keeps Astro from bundling it, which would delay it until after paint.
     -->
