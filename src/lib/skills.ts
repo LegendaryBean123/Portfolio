@@ -44,7 +44,6 @@ const elsewhere: Partial<Record<Skill, Evidence[]>> = {
   TypeScript: [website],
   Lua: [gamesCourse],
   'neural networks': [aiCourse],
-  NLP: [aiCourse],
   '.NET': [work],
   Blazor: [work],
   'Tailwind CSS': [website],
@@ -54,9 +53,15 @@ const elsewhere: Partial<Record<Skill, Evidence[]>> = {
 };
 
 // Skills whose name differs from the wording in a project's `tech` list or write-up.
-const alsoCalled: Partial<Record<Skill, string[]>> = { 'C++': ['C++20'] };
-// tinyLLM's write-up credits Claude Code; it is a tool used, not part of the project's tech.
-const usedWithoutListing: Partial<Record<Skill, string[]>> = { 'Claude Code': ['tinyllm'] };
+const alsoCalled: Partial<Record<Skill, string[]>> = {
+  'C++': ['C++20'],
+  quantization: ['Quantization'],
+};
+// tinyLLM is an LLM inference engine, and its write-up credits Claude Code; neither is in its `tech`.
+const usedWithoutListing: Partial<Record<Skill, string[]>> = {
+  'LLM inference': ['tinyllm'],
+  'Claude Code': ['tinyllm'],
+};
 
 /** Projects (matched on their `tech` list), then work and courses, where a skill was used. */
 export function evidenceFor(skill: Skill, projects: Project[]): Evidence[] {
