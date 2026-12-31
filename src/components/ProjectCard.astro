@@ -32,7 +32,8 @@ const href = `/projects/${project.id}`;
       widths={[320, 640]}
       sizes="(min-width: 640px) 13rem, 100vw"
       loading={eager ? 'eager' : 'lazy'}
-      class="aspect-video w-full object-cover object-top sm:aspect-auto sm:h-full"
+      style={`view-transition-name: cover-${project.id}`}
+      class="project-cover aspect-video w-full object-cover object-top sm:aspect-auto sm:h-full"
     />
   </div>
   <div class="flex flex-col gap-3 p-5">

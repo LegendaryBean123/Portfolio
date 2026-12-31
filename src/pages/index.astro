@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroTerminal from '../components/HeroTerminal.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { contact, experience, sections, site, skills } from '../data/site';
 import { getProjects } from '../lib/projects';
@@ -52,6 +53,7 @@ const countFor = (category: string) => all.filter((p) => p.data.category === cat
         </a>
       </li>
     </ul>
+    <HeroTerminal />
   </section>
 
   <section aria-labelledby="experience-heading" class="mt-16">

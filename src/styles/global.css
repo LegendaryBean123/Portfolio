@@ -91,3 +91,30 @@
     @apply bg-surface border-border rounded border px-1 py-0.5 font-mono text-[0.85em];
   }
 }
+
+/*
+  Page transitions, in CSS only. Browsers that support cross-document view transitions fade
+  between pages; the rest load pages normally. A project's cover has the same
+  view-transition-name on its card and on its project page, so it grows from one into the other.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.project-cover {
+  view-transition-class: project-cover;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.25s;
+}
+
+/* The card crops the cover and the project page does not, so crop instead of stretching. */
+::view-transition-old(.project-cover),
+::view-transition-new(.project-cover) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
