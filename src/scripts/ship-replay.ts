@@ -16,6 +16,9 @@ interface Track {
   y: number[];
 }
 
+/** A loitering event the berth mask removed: start, end, x, y. */
+type MaskedEvent = [number, number, number, number];
+
 const DAY = 8640; // one day in 10-second steps
 const STEPS_PER_SECOND = 120; // playback speed: 20 minutes of traffic per second
 const TRAIL = 120; // 20 minutes
@@ -95,13 +98,15 @@ export function setupShipReplay(root: HTMLElement) {
     try {
       const response = await fetch(root.dataset.src!);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data: { ships: number[][][]; events: ReplayEvent[] } = await response.json();
+      const data: { ships: number[][][]; events: ReplayEvent[]; masked: MaskedEvent[] } =
+        await response.json();
       root.querySelector<HTMLElement>('[data-intro]')!.hidden = true;
       root.querySelector<HTMLElement>('[data-player]')!.hidden = false;
       play(
         root,
         data.ships.map((ship) => ship.map(decode)),
         data.events,
+        data.masked,
       );
     } catch {
       status.textContent = 'The replay could not be loaded. Please try again.';
@@ -110,7 +115,7 @@ export function setupShipReplay(root: HTMLElement) {
   });
 }
 
-function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[]) {
+function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[], masked: MaskedEvent[]) {
   const canvas = root.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
   const button = root.querySelector<HTMLButtonElement>('[data-play]')!;
@@ -118,6 +123,8 @@ function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[]) {
   const clockText = root.querySelector<HTMLElement>('[data-clock]')!;
   const movingText = root.querySelector<HTMLElement>('[data-moving]')!;
   const latest = root.querySelector<HTMLElement>('[data-latest]')!;
+  const maskBox = root.querySelector<HTMLInputElement>('[data-mask]')!;
+  const maskNote = root.querySelector<HTMLElement>('[data-mask-note]')!;
   const boxes = [...root.querySelectorAll<HTMLInputElement>('[data-rule]')];
 
   let time = 0;
@@ -212,6 +219,15 @@ function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[]) {
       const end = e.rule === 'C' ? Math.max(e.end, e.start + MOTION_SHOWN) : e.end;
       return shown.has(e.rule) && time >= e.start && time <= end;
     });
+    // With the mask off, add back the events it removed: smaller, so the kept ones still stand out.
+    const atBerth =
+      maskBox.checked || !shown.has('B') ? [] : masked.filter((m) => time >= m[0] && time <= m[1]);
+    ctx.strokeStyle = colors.late;
+    ctx.lineWidth = scale;
+    const half = 3.5 * scale;
+    for (const [, , x, y] of atBerth)
+      ctx.strokeRect(px(x) - half, py(y) - half, half * 2, half * 2);
+
     // A background-coloured outline first keeps the markers readable over busy traffic.
     ctx.strokeStyle = colors.bg;
     ctx.lineWidth = 4 * scale;
@@ -228,7 +244,7 @@ function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[]) {
       : 'No candidate events showing at this moment.';
     if (clockText.textContent !== now) clockText.textContent = now;
     if (latest.textContent !== note) latest.textContent = note;
-    movingText.textContent = `${moving} ships moving · ${active.length} events showing`;
+    movingText.textContent = `${moving} ships moving · ${active.length + atBerth.length} events showing`;
     slider.value = String(Math.round(time));
     slider.setAttribute('aria-valuetext', now);
   }
@@ -280,7 +296,13 @@ function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[]) {
     if (!playing) setPlaying(false); // refresh the button label
     draw();
   });
-  boxes.forEach((box) => box.addEventListener('change', draw));
+  function updateRules() {
+    // The mask only affects loitering events, so it has nothing to do while they are hidden.
+    maskBox.disabled = !boxes.some((b) => b.dataset.rule === 'B' && b.checked);
+    maskNote.textContent = maskNote.dataset[maskBox.checked ? 'on' : 'off']!;
+    draw();
+  }
+  [...boxes, maskBox].forEach((box) => box.addEventListener('change', updateRules));
   document.addEventListener('themechange', restyle);
 
   new ResizeObserver(() => {
