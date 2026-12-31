@@ -84,6 +84,16 @@
   .prose :where(ul):not(:where(.not-prose, .not-prose *)) {
     @apply list-disc space-y-2 pl-5 marker:text-muted;
   }
+  /* Wide tables scroll inside themselves instead of widening the page on phones. */
+  .prose :where(table):not(:where(.not-prose *)) {
+    @apply mb-4 block w-full overflow-x-auto text-sm;
+  }
+  .prose :where(th, td):not(:where(.not-prose *)) {
+    @apply border-border border-b px-2 py-2 whitespace-nowrap;
+  }
+  .prose :where(th:first-child):not(:where(.not-prose *)) {
+    @apply text-left;
+  }
   .prose :where(strong):not(:where(.not-prose *)) {
     @apply text-fg font-semibold;
   }
