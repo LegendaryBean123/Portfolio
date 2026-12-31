@@ -1,0 +1,102 @@
+---
+// Recruiter mode: the whole pitch on one screen. A page rather than a client-side toggle, so it can
+// be linked from an application and needs no JavaScript. The header button switches in and out.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contact, education, experience, site, skills } from '../data/site';
+import { getProjects } from '../lib/projects';
+
+const top = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const [school] = education;
+const links = [
+  { label: 'email', href: `mailto:${contact.email}` },
+  { label: 'github', href: contact.github },
+  { label: 'linkedin', href: contact.linkedin },
+];
+---
+
+<BaseLayout
+  title="Recruiter mode"
+  description={`${site.name} on one screen: role sought, top projects, experience, skills, resume and contact.`}
+>
+  <div class="-my-6 space-y-6">
+    <section aria-labelledby="summary-heading">
+      <h1 id="summary-heading" class="text-3xl font-bold tracking-tight">
+        {site.name}
+      </h1>
+      <p class="mt-1 text-lg">Looking for {site.lookingFor}.</p>
+      <p class="text-muted mt-1 text-sm">{site.availability}</p>
+      <p class="text-muted mt-1 text-sm">
+        {school.school}, {school.detail} · {school.dates}
+      </p>
+      <ul class="mt-4 flex flex-wrap gap-2 font-mono text-sm">
+        <li>
+          <a
+            href={contact.resume}
+            class="bg-accent text-bg inline-block rounded px-3 py-1.5 font-semibold no-underline hover:opacity-90"
+          >
+            ./resume.pdf
+          </a>
+        </li>
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class="border-border hover:border-accent inline-block rounded border px-3 py-1.5 no-underline"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="font-mono text-sm">
+        <span class="text-accent">##</span> top projects
+      </h2>
+      <ol class="mt-2 space-y-3">
+        {top.map(({ id, data }) => (
+          <li>
+            <h3 class="font-semibold">
+              <a href={`/projects/${id}`} class="text-accent hover:underline">
+                {data.title}
+              </a>
+            </h3>
+            <p class="text-sm">{data.headline}.</p>
+            <p class="text-muted text-sm">{data.metrics[1]}.</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="font-mono text-sm">
+        <span class="text-accent">##</span> experience
+      </h2>
+      <ul class="mt-2 space-y-1 text-sm">
+        {experience.map((job) => (
+          <li class="flex flex-wrap justify-between gap-x-4">
+            <span>
+              <strong class="font-semibold">{job.title}</strong>, {job.org}
+            </span>
+            <span class="text-muted font-mono text-xs leading-5">{job.dates}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="font-mono text-sm">
+        <span class="text-accent">##</span> skills
+      </h2>
+      <dl class="mt-2 space-y-1 text-sm">
+        {skills.map((s) => (
+          <div class="sm:flex sm:gap-3">
+            <dt class="text-muted shrink-0 sm:w-36">{s.group}</dt>
+            <dd>{s.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</BaseLayout>
