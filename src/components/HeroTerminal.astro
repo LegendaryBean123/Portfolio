@@ -12,7 +12,7 @@ const data: TerminalData = {
     title: p.data.title,
     headline: p.data.headline,
   })),
-  pages: nav.map((n) => n.label),
+  pages: [...nav.map((n) => n.label), 'recruiter'],
   skills: skills.map(({ group, items }) => ({ group, items })),
   experience: experience.map(({ title, org, dates }) => ({ title, org, dates })),
   links: contact,
