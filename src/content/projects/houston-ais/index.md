@@ -9,7 +9,7 @@ order: 2
 role: Solo project
 # Month the repo was created.
 dates: Aug 2026
-tech: [Python, NumPy, SQLite, Shapely, Folium / Leaflet, pytest, GitHub Pages]
+tech: [Python, pandas, NumPy, SQLite, Shapely, Folium / Leaflet, pytest, GitHub Pages]
 metrics:
   - Empirical berth mask cut false loitering events by 94%
   - 14.4M position reports from 1,680 vessels, rebuilt into trajectories

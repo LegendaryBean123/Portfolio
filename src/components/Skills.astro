@@ -1,0 +1,107 @@
+---
+// The home-page skills list. A skill is a button only if there is something to show for it.
+import { skills } from '../data/site';
+import { getProjects } from '../lib/projects';
+import { evidenceFor } from '../lib/skills';
+
+const projects = await getProjects();
+const groups = skills.map(({ group, items }) => ({
+  group,
+  items: items.map((name) => ({ name, evidence: evidenceFor(name, projects) })),
+}));
+const linked = groups.flatMap((g) => g.items).filter((s) => s.evidence.length > 0);
+---
+
+<div id="skills-list">
+  <dl class="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-[10rem_1fr]">
+    {groups.map(({ group, items }) => (
+      <>
+        <dt class="text-muted font-mono text-sm sm:py-0.5">{group}</dt>
+        <dd class="-mt-3 sm:mt-0">
+          <ul class="flex flex-wrap gap-x-4 gap-y-1">
+            {items.map(({ name, evidence }) => (
+              <li>
+                {evidence.length > 0 ? (
+                  <button
+                    type="button"
+                    data-skill={name}
+                    aria-pressed="false"
+                    class="decoration-accent hover:text-accent aria-pressed:text-accent cursor-pointer py-0.5 underline decoration-dotted underline-offset-4 aria-pressed:decoration-solid"
+                  >
+                    {name}
+                  </button>
+                ) : (
+                  <span class="inline-block py-0.5">{name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </dd>
+      </>
+    ))}
+  </dl>
+  <div
+    data-panel
+    aria-live="polite"
+    class="border-border bg-surface mt-5 rounded-lg border p-4 text-sm"
+  >
+    <p data-hint class="text-muted">
+      Choose an underlined skill to see where I've used it.
+    </p>
+    {linked.map(({ name, evidence }) => (
+      <div data-evidence={name} hidden>
+        <p class="font-mono">
+          <span class="text-accent">{name}</span> used in:
+        </p>
+        <ul class="mt-2 space-y-2">
+          {evidence.map((e) => (
+            <li>
+              <a href={e.href} class="text-accent font-semibold hover:underline">
+                {e.label}
+                {e.href.startsWith('http') && ' ↗'}
+              </a>
+              <span class="text-muted block">{e.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
+<!-- Without JavaScript this is a plain list, so drop the hint and the clickable styling. -->
+<noscript>
+  <style is:inline>
+    #skills-list [data-panel] {
+      display: none;
+    }
+    #skills-list button {
+      text-decoration: none;
+      pointer-events: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  const root = document.getElementById('skills-list');
+  const buttons = [...(root?.querySelectorAll<HTMLButtonElement>('[data-skill]') ?? [])];
+  const panels = [...(root?.querySelectorAll<HTMLElement>('[data-evidence]') ?? [])];
+  const hint = root?.querySelector<HTMLElement>('[data-hint]');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      // Choosing the open skill again closes it.
+      const chosen =
+        button.getAttribute('aria-pressed') === 'true' ? undefined : button.dataset.skill;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skill === chosen)));
+      panels.forEach((p) => (p.hidden = p.dataset.evidence !== chosen));
+      if (hint) hint.hidden = chosen !== undefined;
+
+      // On phones the results can open below the screen; bring them up only when that happens.
+      const panel = hint?.parentElement;
+      if (chosen && panel && panel.getBoundingClientRect().top > innerHeight - 150) {
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        panel.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+      }
+    });
+  }
+</script>

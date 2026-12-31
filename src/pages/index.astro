@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroTerminal from '../components/HeroTerminal.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { contact, experience, sections, site, skills } from '../data/site';
+import Skills from '../components/Skills.astro';
+import { contact, experience, sections, site } from '../data/site';
 import { getProjects } from '../lib/projects';
 
 const all = await getProjects();
@@ -121,14 +122,7 @@ const countFor = (category: string) => all.filter((p) => p.data.category === cat
     <h2 id="skills-heading" class="font-mono text-sm">
       <span class="text-accent">##</span> skills
     </h2>
-    <dl class="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-[10rem_1fr]">
-      {skills.map((s) => (
-        <>
-          <dt class="text-muted font-mono text-sm">{s.group}</dt>
-          <dd class="-mt-3 sm:mt-0">{s.items.join(' · ')}</dd>
-        </>
-      ))}
-    </dl>
+    <Skills />
   </section>
 
   <section aria-labelledby="contact-heading" class="border-border mt-16 rounded-lg border p-6">
