@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import DelaySimulator from '../../components/DelaySimulator.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { categoryLabel, getProjects, type Project } from '../../lib/projects';
 
@@ -98,6 +99,8 @@ const nextItems = data.next;
         class="project-cover border-border w-full rounded-lg border bg-white"
       />
     </figure>
+
+    {project.id === 'flight-delay-cascade' && <DelaySimulator />}
 
     <div class="prose mt-10">
       <Content />
