@@ -63,8 +63,8 @@ export const skills = [
       'pandas',
       'DuckDB',
       'neural networks',
-      'reinforcement learning',
-      'NLP',
+      'LLM inference',
+      'quantization',
     ],
   },
   {
@@ -76,6 +76,7 @@ export const skills = [
       'Tailwind CSS',
       'Azure',
       'Git/GitHub',
+      'CMake',
       'pytest',
       'KiCad',
       'GitHub Copilot',
