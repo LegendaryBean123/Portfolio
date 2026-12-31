@@ -1,0 +1,121 @@
+---
+// Click-to-load replay of one real day of ship traffic, for the Houston AIS project page.
+// Drawing is in scripts/ship-replay.ts; the data is made by scripts/build_ship_replay.py.
+// ?raw is read here at build time; ?url is the hashed file the browser fetches on click.
+import raw from '../data/ship-replay.json?raw';
+import src from '../data/ship-replay.json?url';
+
+// Counted from the data file at build time, so the text cannot disagree with the replay.
+const data = JSON.parse(raw) as {
+  date: string;
+  ships: unknown[];
+  events: { rule: string }[];
+};
+const day = new Date(data.date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const rules = [
+  { id: 'A', symbol: '○', label: 'transmission gaps' },
+  { id: 'B', symbol: '□', label: 'loitering' },
+  { id: 'C', symbol: '△', label: 'implausible motion' },
+].map((r) => ({ ...r, count: data.events.filter((e) => e.rule === r.id).length }));
+---
+
+<section
+  id="ship-replay"
+  aria-labelledby="replay-heading"
+  data-src={src}
+  class="border-border bg-surface mt-8 rounded-lg border p-5"
+>
+  <h2 id="replay-heading" class="text-lg font-semibold">
+    Replay a day in the channel
+  </h2>
+  <p class="text-muted mt-1 text-sm">
+    Real positions from {data.ships.length} ships on {day}, with the {data.events.length} candidate
+    events that began that day appearing as they happened.
+  </p>
+
+  <div data-intro class="mt-4 flex flex-wrap items-center gap-4">
+    <button
+      type="button"
+      data-load
+      class="bg-accent text-bg cursor-pointer rounded px-4 py-2 font-mono text-sm font-semibold hover:opacity-90"
+    >
+      ▶ load replay
+    </button>
+    <p data-load-status role="status" class="text-muted text-sm"></p>
+  </div>
+
+  <div data-player hidden class="mt-4">
+    <canvas
+      role="img"
+      aria-label="Animated map of ships moving through Galveston Bay and the Houston Ship Channel. The text below the map describes the newest candidate event."
+      class="bg-bg border-border aspect-[107/100] w-full rounded border"
+    ></canvas>
+    <div class="mt-3 flex items-center gap-3 font-mono text-sm">
+      <button
+        type="button"
+        data-play
+        class="border-border hover:border-accent w-20 shrink-0 cursor-pointer rounded border px-3 py-1.5"
+      >
+        play
+      </button>
+      <input
+        type="range"
+        data-time
+        min="0"
+        max="8640"
+        step="6"
+        value="0"
+        aria-label="Time of day"
+        autocomplete="off"
+        class="accent-accent h-6 min-w-0 flex-1 cursor-pointer"
+      />
+      <span data-clock class="shrink-0">
+        00:00 UTC
+      </span>
+    </div>
+    <p data-moving class="text-muted mt-2 font-mono text-xs"></p>
+    <fieldset class="mt-4">
+      <legend class="text-muted font-mono text-xs">show candidate events</legend>
+      <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {rules.map((r) => (
+          <label class="flex cursor-pointer items-center gap-2 py-1">
+            <input
+              type="checkbox"
+              data-rule={r.id}
+              checked
+              autocomplete="off"
+              class="accent-accent"
+            />
+            <span class="text-late" aria-hidden="true">
+              {r.symbol}
+            </span>
+            {r.label} ({r.count})
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <!-- Fixed minimum height so the page does not jump as events of different lengths appear. -->
+    <p data-latest class="mt-3 min-h-24 text-sm sm:min-h-16"></p>
+  </div>
+
+  <p class="text-muted mt-3 text-sm">
+    A candidate event met one of the project's rules; it is not evidence that a ship did anything
+    wrong. Ship names are left out. Positions are from NOAA's public AIS archive, simplified to
+    within about 60 m.
+  </p>
+</section>
+<!-- The replay needs JavaScript; the figure above it and the results below do not. -->
+<noscript>
+  <style is:inline>
+    #ship-replay {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { setupShipReplay } from '../scripts/ship-replay';
+
+  const root = document.getElementById('ship-replay');
+  if (root) setupShipReplay(root);
+</script>
