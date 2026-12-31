@@ -5,7 +5,7 @@ slug: flight-delay-cascade
 category: ai
 summary: How much of U.S. flight delay is genuine disruption, and how much is cascade delay inherited from the aircraft's previous leg?
 featured: true
-order: 2
+order: 3
 role: Solo project
 # Month the repo was created.
 dates: Aug 2026

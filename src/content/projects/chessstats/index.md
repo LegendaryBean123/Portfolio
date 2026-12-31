@@ -5,7 +5,7 @@ slug: chessstats
 category: games
 summary: Statistics for any chess.com player (openings, how games end, clock use, rating trends), available as a CLI, a web report, a desktop app and a static site.
 featured: false
-order: 4
+order: 5
 role: Solo project
 # Month the repo was created.
 dates: Sep 2026

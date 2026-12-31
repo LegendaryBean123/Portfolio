@@ -5,7 +5,7 @@ slug: market-risk-dashboard
 category: quant
 summary: An interactive dashboard comparing the return and risk of six ETFs with the S&P 500 over the past decade.
 featured: true
-order: 3
+order: 4
 role: Solo project
 # Month the repo was created.
 dates: Dec 2026
