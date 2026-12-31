@@ -5,7 +5,7 @@ slug: tinyllm
 category: ai
 summary: A CPU inference engine written from scratch in C++20. It loads pretrained Llama-style models, including GGUF files, and generates text using only the C++ standard library and the Windows API.
 featured: true
-order: 3
+order: 1
 role: Solo project
 # First and last commits: 26 and 30 December 2026.
 dates: Dec 2026

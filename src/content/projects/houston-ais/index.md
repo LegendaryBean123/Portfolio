@@ -5,7 +5,7 @@ slug: houston-ais
 category: ai
 summary: A reproducible, rule-based pipeline that rebuilds vessel trajectories from one month of public AIS data and flags candidate anomalies in three physically interpretable categories.
 featured: true
-order: 1
+order: 2
 role: Solo project
 # Month the repo was created.
 dates: Aug 2026
