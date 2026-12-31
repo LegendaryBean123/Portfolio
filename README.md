@@ -29,6 +29,7 @@ src/
   lib/projects.ts      Load and sort projects
   pages/               One file per route; [review].astro is a dev-only design review board
   styles/              global.css: Tailwind, color tokens for dark/light themes, prose styles
+  assets/share/        Link-preview pictures, one per page, made by scripts/build_share_images.mjs
 public/                Static files served as-is (favicon, resume.pdf, staticwebapp.config.json)
 .github/workflows/     CI/CD for Azure Static Web Apps
 ```
@@ -43,5 +44,8 @@ public/                Static files served as-is (favicon, resume.pdf, staticweb
   `public/staticwebapp.config.json` sets the 404 page, caching and headers.
 - **Vercel (secondary copy).** Connected to the repo; deploys every push and pull request
   automatically. Pages carry a canonical link to the Azure address.
+- **Share images.** After adding a project or changing a title, headline or cover, run
+  `node scripts/build_share_images.mjs` and commit the result. A page without its own image uses
+  `public/og.png`.
 - **Design review.** With `npm run dev` running, open http://localhost:4321/design-review to see
   every page at phone and desktop widths in both themes. It is never built for production.
