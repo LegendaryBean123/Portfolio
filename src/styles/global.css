@@ -14,6 +14,7 @@
   --fg: #e6edf3;
   --muted: #9da7b3;
   --accent: #3fb950;
+  --late: #d29922;
 }
 
 :root[data-theme='light'] {
@@ -24,6 +25,7 @@
   --fg: #1f2328;
   --muted: #59636e;
   --accent: #1a7f37;
+  --late: #9a6700;
 }
 
 /* Expose the variables as Tailwind colors: bg-bg, text-fg, text-muted, border-border, etc. */
@@ -34,6 +36,7 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-late: var(--late);
 }
 
 /* System font stacks only: no web-font download, which keeps first load fast. */
@@ -96,13 +99,8 @@
   Page transitions, in CSS only. Browsers that support cross-document view transitions fade
   between pages; the rest load pages normally. A project's cover has the same
   view-transition-name on its card and on its project page, so it grows from one into the other.
+  The rule that turns transitions on is inline in BaseLayout.astro, which explains why.
 */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
 .project-cover {
   view-transition-class: project-cover;
 }

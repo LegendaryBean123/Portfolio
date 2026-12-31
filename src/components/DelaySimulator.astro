@@ -1,0 +1,122 @@
+---
+// "Delay one plane" simulator for the flight-delay project page. The starting state is rendered
+// here at build time, so it reads correctly before (or without) JavaScript.
+import { barWidth, MAX_DELAY, MAX_SLACK, simulate, START } from '../lib/cascade';
+
+const { flights, summary } = simulate(START.delay, START.slack);
+const sliders = [
+  { id: 'delay', label: 'First flight leaves late by', max: MAX_DELAY, value: START.delay },
+  { id: 'slack', label: 'Spare time in each turnaround', max: MAX_SLACK, value: START.slack },
+];
+---
+
+<section
+  id="delay-simulator"
+  aria-labelledby="simulator-heading"
+  class="border-border bg-surface mt-8 rounded-lg border p-5"
+>
+  <h2 id="simulator-heading" class="text-lg font-semibold">
+    Try it: delay one plane
+  </h2>
+  <p class="text-muted mt-1 text-sm">
+    One plane flies five flights in a day. Make the first one late and see how far the delay
+    travels.
+  </p>
+
+  <div class="simulator-controls mt-5 grid gap-5 sm:grid-cols-2">
+    {sliders.map((s) => (
+      <div>
+        <label for={`sim-${s.id}`} class="flex justify-between gap-3 text-sm">
+          {s.label}
+          <span data-value={s.id} class="font-mono whitespace-nowrap">
+            {s.value} min
+          </span>
+        </label>
+        <input
+          id={`sim-${s.id}`}
+          type="range"
+          min="0"
+          max={s.max}
+          step="5"
+          value={s.value}
+          aria-valuetext={`${s.value} minutes`}
+          autocomplete="off"
+          class="accent-accent mt-2 h-6 w-full cursor-pointer"
+        />
+      </div>
+    ))}
+  </div>
+
+  <ol class="mt-5 space-y-3 font-mono text-xs">
+    {flights.map((f, i) => (
+      <li data-flight data-late={f.late > 0} class="group">
+        <div class="flex justify-between">
+          <span>flight {i + 1}</span>
+          <span data-label class="text-accent group-data-[late=true]:text-late">
+            {f.label}
+          </span>
+        </div>
+        <div class="bg-bg relative mt-1 h-5 overflow-hidden rounded" aria-hidden="true">
+          <div
+            data-actual
+            class="bg-accent group-data-[late=true]:bg-late absolute inset-y-1 rounded-sm motion-safe:transition-[left] motion-safe:duration-200"
+            style={{ left: f.actualLeft, width: barWidth }}
+          />
+          <div
+            data-scheduled
+            class="border-muted absolute inset-y-0 rounded-sm border border-dashed motion-safe:transition-[left] motion-safe:duration-200"
+            style={{ left: f.scheduledLeft, width: barWidth }}
+          />
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="text-muted mt-3 font-mono text-xs">dashed = scheduled · solid = actual</p>
+
+  <p data-summary aria-live="polite" class="mt-4 font-semibold">
+    {summary}
+  </p>
+  <p class="text-muted mt-3 text-sm">
+    This is an illustration with an invented schedule, using the project's own rule: a flight
+    inherits whatever delay the turnaround's spare time cannot absorb. Across all 2025 U.S. domestic
+    flights, the measured share was about 35%. Real turnarounds absorbed only about half the delay
+    their spare time implies, so real delays travel further than this suggests.
+  </p>
+</section>
+<!-- Without JavaScript the sliders do nothing, so show only the worked example. -->
+<noscript>
+  <style is:inline>
+    .simulator-controls {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { simulate } from '../lib/cascade';
+
+  const root = document.getElementById('delay-simulator');
+  if (root) {
+    const delay = root.querySelector<HTMLInputElement>('#sim-delay')!;
+    const slack = root.querySelector<HTMLInputElement>('#sim-slack')!;
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-flight]')];
+
+    const update = () => {
+      const { flights, summary } = simulate(delay.valueAsNumber, slack.valueAsNumber);
+      rows.forEach((row, i) => {
+        const flight = flights[i];
+        row.dataset.late = String(flight.late > 0);
+        row.querySelector('[data-label]')!.textContent = flight.label;
+        row.querySelector<HTMLElement>('[data-actual]')!.style.left = flight.actualLeft;
+        row.querySelector<HTMLElement>('[data-scheduled]')!.style.left = flight.scheduledLeft;
+      });
+      root.querySelector('[data-summary]')!.textContent = summary;
+      for (const [name, input] of Object.entries({ delay, slack })) {
+        root.querySelector(`[data-value=${name}]`)!.textContent = `${input.value} min`;
+        input.setAttribute('aria-valuetext', `${input.value} minutes`);
+      }
+    };
+    delay.addEventListener('input', update);
+    slack.addEventListener('input', update);
+  }
+</script>
