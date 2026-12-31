@@ -2,10 +2,11 @@
 
 Not part of the site build: run it by hand only to change the day shown. Needs pandas.
 
-    python scripts/build_ship_replay.py AIS_2023_01_10.zip detections.csv
+    python scripts/build_ship_replay.py AIS_2023_01_10.zip detections.csv masked_loitering.csv
 
 - The zip is one daily archive from https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/
 - detections.csv is data/processed/detections.csv in the houston-ais-anomaly-detection repo.
+- masked_loitering.csv is written by export_masked_loitering.py.
 
 Ship names and MMSI numbers are left out on purpose: events are candidates, not findings about a
 particular vessel.
@@ -91,7 +92,7 @@ def encode(t, lon, lat):
     return np.vstack([p[:1], np.diff(p, axis=0)]).ravel().tolist()
 
 
-def main(zip_path, detections_path):
+def main(zip_path, detections_path, masked_path):
     df, day = load(zip_path)
     ships, points = [], 0
     for _, g in df.groupby("MMSI", sort=False):
@@ -127,13 +128,31 @@ def main(zip_path, detections_path):
         }
         for e in det.itertuples()
     ]
-    text = json.dumps({"date": f"{day:%Y-%m-%d}", "ships": ships, "events": events}, separators=(",", ":"))
+
+    # Loitering events the berth mask removed, as [start, end, x, y]: too many to explain one by one.
+    masked = pd.read_csv(masked_path)
+    masked["start"] = pd.to_datetime(masked.t_start).dt.tz_localize(None)
+    masked["end"] = pd.to_datetime(masked.t_end).dt.tz_localize(None)
+    masked = masked[masked.start.dt.normalize() == day].sort_values("start")
+    at_berth = [
+        [
+            round((e.start - day).total_seconds() / STEP_S),
+            min(round((e.end - day).total_seconds() / STEP_S), 86400 // STEP_S),
+            round((e.lon - LON_MIN) / STEP_DEG),
+            round((LAT_MAX - e.lat) / STEP_DEG),
+        ]
+        for e in masked.itertuples()
+    ]
+    text = json.dumps(
+        {"date": f"{day:%Y-%m-%d}", "ships": ships, "events": events, "masked": at_berth},
+        separators=(",", ":"),
+    )
     names = {str(n) for n in det.vessel_name.dropna() if len(str(n)) > 3}
     assert not re.search(r"\b\d{9}\b", text), "an MMSI leaked into the output"
     assert not [n for n in names if n in text], "a vessel name leaked into the output"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{len(df)} positions, {len(ships)} ships, {points} points kept, {len(events)} events")
+    print(f"{len(df)} positions, {len(ships)} ships, {points} points kept, {len(events)} events, {len(at_berth)} masked")
     print(f"{OUT} {len(text) / 1e3:.0f} KB")
 
 
