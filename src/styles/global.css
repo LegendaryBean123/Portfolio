@@ -61,6 +61,33 @@
 }
 
 /*
+  Pixel-art background: day in the light theme, night in the dark one. Browsers download only the
+  image in use. Text never sits on it: the header, main column and footer are solid (--bg).
+  A fixed element instead of `background-attachment: fixed`, which iOS Safari does not support.
+  The images come from scripts/build_background.mjs.
+*/
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh; /* does not resize as a phone's address bar hides */
+  background: url('../assets/background/night.png') center bottom / cover no-repeat;
+  image-rendering: pixelated;
+}
+
+:root[data-theme='light'] body::before {
+  background-image: url('../assets/background/day.png');
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
+}
+
+/*
   Long-form text on project pages (rendered Markdown). Hand-written instead of the Tailwind
   typography plugin to avoid an extra dependency. `.not-prose` opts a child out.
 */
