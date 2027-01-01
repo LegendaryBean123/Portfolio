@@ -155,7 +155,7 @@ function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[], masked
     }
     b.globalAlpha = 1;
     b.fillStyle = colors.muted;
-    b.font = `${11 * scale}px ui-monospace, Consolas, monospace`;
+    b.font = `${18 * scale}px VT323, monospace`;
     b.textAlign = 'center';
     b.strokeStyle = colors.bg;
     b.lineWidth = 4 * scale;
@@ -244,7 +244,7 @@ function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[], masked
       : 'No candidate events showing at this moment.';
     if (clockText.textContent !== now) clockText.textContent = now;
     if (latest.textContent !== note) latest.textContent = note;
-    movingText.textContent = `${moving} ships moving · ${active.length + atBerth.length} events showing`;
+    movingText.textContent = `${moving} ships moving, ${active.length + atBerth.length} events showing`;
     slider.value = String(Math.round(time));
     slider.setAttribute('aria-valuetext', now);
   }
@@ -270,7 +270,7 @@ function play(root: HTMLElement, ships: Track[][], events: ReplayEvent[], masked
 
   function setPlaying(next: boolean) {
     playing = next;
-    button.textContent = playing ? 'pause' : time >= DAY ? 'replay' : 'play';
+    button.textContent = playing ? 'Pause' : time >= DAY ? 'Replay' : 'Play';
     schedule();
   }
 

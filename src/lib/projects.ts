@@ -10,10 +10,3 @@ export async function getProjects(category?: Category): Promise<Project[]> {
     (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
   );
 }
-
-export const categoryLabel: Record<Category, string> = {
-  ai: 'AI / ML',
-  games: 'Games',
-  quant: 'Quant',
-  misc: 'Misc',
-};

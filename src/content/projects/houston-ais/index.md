@@ -16,6 +16,7 @@ metrics:
   - 4,288 candidate events across 700 vessels from three physics-based rules
 repo: https://github.com/LegendaryBean123/houston-ais-anomaly-detection
 demo: https://legendarybean123.github.io/houston-ais-anomaly-detection/
+demoLabel: Open the ship map
 video: null
 cover: ./cover.png
 coverAlt: Map of Galveston Bay and the Houston Ship Channel with colored markers for 4,288 candidate events along the shipping lanes, over a blue traffic-density background.

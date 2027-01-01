@@ -25,7 +25,7 @@ const shortcuts = ['projects', 'experience', 'skills', 'theme', 'help'];
   role="group"
   aria-label="Interactive terminal"
   data-terminal={JSON.stringify(data)}
-  class="border-border bg-surface rounded-lg border font-mono text-sm"
+  class="border-border bg-surface border text-sm"
 >
   <div
     data-output
@@ -34,7 +34,9 @@ const shortcuts = ['projects', 'experience', 'skills', 'theme', 'help'];
     tabindex="0"
     class="max-h-64 space-y-1 overflow-y-auto px-4 pt-4 break-words whitespace-pre-wrap"
   >
-    <p class="text-muted">Type a command or tap one below. Tab completes, ↑ repeats.</p>
+    <p class="text-muted">
+      Type a command or pick one below. Tab completes it, and the up arrow repeats the last one.
+    </p>
   </div>
   <form class="flex items-center gap-2 px-4 py-3">
     <label for="terminal-input" class="text-accent">
@@ -50,7 +52,7 @@ const shortcuts = ['projects', 'experience', 'skills', 'theme', 'help'];
       autocapitalize="none"
       spellcheck="false"
       enterkeyhint="go"
-      class="placeholder:text-muted caret-accent min-w-0 flex-1 rounded bg-transparent px-1 py-1 text-base sm:text-sm"
+      class="placeholder:text-muted caret-accent min-w-0 flex-1 bg-transparent px-1 py-1 text-base sm:text-sm"
     />
   </form>
   <ul class="border-border flex flex-wrap gap-2 border-t px-4 py-3" aria-label="Quick commands">
@@ -59,7 +61,7 @@ const shortcuts = ['projects', 'experience', 'skills', 'theme', 'help'];
         <button
           type="button"
           data-command={name}
-          class="border-border hover:border-accent cursor-pointer rounded border px-2.5 py-1 text-xs"
+          class="border-border hover:border-accent cursor-pointer border px-2.5 py-1 text-xs"
         >
           {name}
         </button>

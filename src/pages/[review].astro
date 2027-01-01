@@ -33,9 +33,9 @@ const checklist = [
   'In 30 seconds on a phone I can tell the role sought, what he can do, and which project to open first.',
   'The hero, featured projects and contact are visible without hunting.',
   'Headline numbers on cards are readable and not crowded.',
-  'Project pages read Problem → Approach → Results → What I learned → Tech → Links.',
-  'Dark and light themes both look intentional (contrast, accent green, figure backgrounds).',
-  'The terminal touch ($ prompts, ## headings, monospace) feels light, not gimmicky.',
+  'Project pages read Problem → Approach → Results → What I learned → Tech.',
+  'Dark and light themes both look intentional (contrast, accent green, match with the background).',
+  'The pixel font is comfortable to read in the long write-ups.',
   'Nothing overflows or wraps awkwardly at 375 px.',
   'Spacing and type sizes feel consistent from page to page.',
 ];
@@ -75,7 +75,7 @@ const checklist = [
     </style>
   </head>
   <body class="min-h-screen">
-    <header class="border-border bg-surface sticky top-0 z-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-5 py-3 font-mono text-sm">
+    <header class="border-border bg-surface sticky top-0 z-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-5 py-3 text-sm">
       <strong>
         <span class="text-accent">$</span> design-review
       </strong>
@@ -104,7 +104,7 @@ const checklist = [
       </fieldset>
       <label class="flex items-center gap-2">
         <span class="text-muted">jump to</span>
-        <select id="jump" class="border-border bg-bg rounded border px-1 py-0.5">
+        <select id="jump" class="border-border bg-bg border px-1 py-0.5">
           <option value="#tokens">Tokens & components</option>
           <option value="#checklist">Checklist</option>
           {routes.map((r) => (
@@ -116,18 +116,16 @@ const checklist = [
 
     <main class="space-y-14 px-5 py-8">
       <section id="tokens" class="max-w-5xl">
-        <h2 class="font-mono text-sm">
-          <span class="text-accent">##</span> tokens & components
-        </h2>
+        <h2 class="text-3xl">Tokens & components</h2>
         <p class="text-muted mt-1 text-sm">
           These follow this board's own theme (toggle above). Edit them in{' '}
           <code>src/styles/global.css</code>.
         </p>
         <ul class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
           {tokens.map((t) => (
-            <li class="border-border overflow-hidden rounded border text-xs">
+            <li class="border-border overflow-hidden border text-xs">
               <div class="h-14" style={`background: var(--${t})`} />
-              <p class="p-2 font-mono">
+              <p class="p-2">
                 --{t}
                 <br />
                 <span class="text-muted" data-token={t} />
@@ -137,16 +135,15 @@ const checklist = [
         </ul>
         <div class="mt-6 grid gap-6 md:grid-cols-2">
           <div class="space-y-2">
-            <p class="text-accent font-mono text-sm">$ whoami</p>
-            <p class="text-5xl font-bold tracking-tight">Heading 5xl</p>
-            <p class="text-3xl font-bold tracking-tight">Heading 3xl</p>
+            <p class="text-5xl">Heading 5xl</p>
+            <p class="text-3xl">Heading 3xl</p>
             <p class="text-xl">Body xl: role line</p>
             <p>Body base: the quick brown fox jumps over the lazy dog.</p>
             <p class="text-muted text-sm">Muted sm: secondary text and summaries.</p>
-            <p class="text-muted font-mono text-xs">mono xs · meta · tech list</p>
-            <div class="flex flex-wrap gap-3 pt-2 font-mono text-sm">
-              <span class="bg-accent text-bg rounded px-4 py-2 font-semibold">primary</span>
-              <span class="border-border rounded border px-4 py-2">secondary</span>
+            <p class="text-muted text-xs">Muted xs</p>
+            <div class="flex flex-wrap gap-3 pt-2 text-sm">
+              <span class="bg-accent text-bg px-4 py-2">primary</span>
+              <span class="border-border border px-4 py-2">secondary</span>
             </div>
           </div>
           <div>{projects[0] && <ProjectCard project={projects[0]} />}</div>
@@ -154,9 +151,7 @@ const checklist = [
       </section>
 
       <section id="checklist" class="max-w-3xl">
-        <h2 class="font-mono text-sm">
-          <span class="text-accent">##</span> review checklist
-        </h2>
+        <h2 class="text-3xl">Review checklist</h2>
         <p class="text-muted mt-1 text-sm">
           Ticks and notes are saved in this browser. "Copy notes" puts them on the clipboard so you
           can paste them back to Claude.
@@ -172,18 +167,18 @@ const checklist = [
           ))}
         </ul>
         <label class="mt-4 block">
-          <span class="text-muted font-mono text-xs">notes (what to change, per page)</span>
+          <span class="text-muted text-xs">notes (what to change, per page)</span>
           <textarea
             id="notes"
             rows="5"
-            class="border-border bg-surface mt-1 w-full rounded border p-2 text-sm"
+            class="border-border bg-surface mt-1 w-full border p-2 text-sm"
             placeholder="e.g. Home: hero feels too tall on phone. Project pages: make the cover smaller."
           ></textarea>
         </label>
         <button
           id="copy"
           type="button"
-          class="bg-accent text-bg mt-2 cursor-pointer rounded px-3 py-1.5 font-mono text-sm font-semibold"
+          class="bg-accent text-bg mt-2 cursor-pointer px-3 py-1.5 text-sm"
         >
           copy notes
         </button>
@@ -192,17 +187,17 @@ const checklist = [
       {routes.map((r) => (
         <section id={`r-${r.path}`} class="border-border border-t pt-6">
           <h2 class="flex flex-wrap items-baseline gap-3">
-            <span class="font-semibold">{r.label}</span>
-            <a href={r.path} target="_blank" class="text-accent font-mono text-sm underline">
-              {r.path} ↗
+            <span>{r.label}</span>
+            <a href={r.path} target="_blank" class="text-accent text-sm underline">
+              {r.path}
             </a>
           </h2>
           <div class="mt-4 flex flex-col gap-6">
             {['dark', 'light'].map((theme) => (
               <div class="theme-row flex flex-wrap items-start gap-6" data-theme-row={theme}>
                 <div class="phone-col">
-                  <p class="text-muted mb-1 font-mono text-xs">375 · {theme}</p>
-                  <div class="phone-wrap border-border rounded border">
+                  <p class="text-muted mb-1 text-xs">375 · {theme}</p>
+                  <div class="phone-wrap border-border border">
                     <iframe
                       src={r.path}
                       data-theme={theme}
@@ -212,8 +207,8 @@ const checklist = [
                   </div>
                 </div>
                 <div class="desk-col">
-                  <p class="text-muted mb-1 font-mono text-xs">1280 · {theme} (50%)</p>
-                  <div class="desk-wrap border-border rounded border">
+                  <p class="text-muted mb-1 text-xs">1280 · {theme} (50%)</p>
+                  <div class="desk-wrap border-border border">
                     <iframe
                       src={r.path}
                       data-theme={theme}

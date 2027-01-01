@@ -8,9 +8,9 @@ import { getProjects } from '../lib/projects';
 const top = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 const [school] = education;
 const links = [
-  { label: 'email', href: `mailto:${contact.email}` },
-  { label: 'github', href: contact.github },
-  { label: 'linkedin', href: contact.linkedin },
+  { label: 'Email', href: `mailto:${contact.email}` },
+  { label: 'GitHub', href: contact.github },
+  { label: 'LinkedIn', href: contact.linkedin },
 ];
 ---
 
@@ -18,9 +18,9 @@ const links = [
   title="Recruiter mode"
   description={`${site.name} on one screen: role sought, top projects, experience, skills, resume and contact.`}
 >
-  <div class="-my-6 space-y-6">
+  <div class="-my-6 space-y-5">
     <section aria-labelledby="summary-heading">
-      <h1 id="summary-heading" class="text-3xl font-bold tracking-tight">
+      <h1 id="summary-heading" class="text-3xl">
         {site.name}
       </h1>
       <p class="mt-1 text-lg">Looking for {site.lookingFor}.</p>
@@ -28,20 +28,20 @@ const links = [
       <p class="text-muted mt-1 text-sm">
         {school.school}, {school.detail} · {school.dates}
       </p>
-      <ul class="mt-4 flex flex-wrap gap-2 font-mono text-sm">
+      <ul class="mt-4 flex flex-wrap gap-2 text-sm">
         <li>
           <a
             href={contact.resume}
-            class="bg-accent text-bg inline-block rounded px-3 py-1.5 font-semibold no-underline hover:opacity-90"
+            class="bg-accent text-bg border-accent inline-block border px-3 py-1 no-underline hover:opacity-90"
           >
-            ./resume.pdf
+            Resume (PDF)
           </a>
         </li>
         {links.map((l) => (
           <li>
             <a
               href={l.href}
-              class="border-border hover:border-accent inline-block rounded border px-3 py-1.5 no-underline"
+              class="border-border hover:border-accent inline-block border px-3 py-1 no-underline"
             >
               {l.label}
             </a>
@@ -51,45 +51,44 @@ const links = [
     </section>
 
     <section aria-labelledby="projects-heading">
-      <h2 id="projects-heading" class="font-mono text-sm">
-        <span class="text-accent">##</span> top projects
+      <h2 id="projects-heading" class="text-2xl">
+        Top projects
       </h2>
-      <ol class="mt-2 space-y-3">
+      <ol class="mt-1 space-y-1">
         {top.map(({ id, data }) => (
           <li>
-            <h3 class="font-semibold">
-              <a href={`/projects/${id}`} class="text-accent hover:underline">
+            <h3>
+              <a href={`/projects/${id}`} class="text-accent underline">
                 {data.title}
               </a>
             </h3>
-            <p class="text-sm">{data.headline}.</p>
-            <p class="text-muted text-sm">{data.metrics[1]}.</p>
+            <p class="text-xs">{data.headline}.</p>
           </li>
         ))}
       </ol>
     </section>
 
     <section aria-labelledby="experience-heading">
-      <h2 id="experience-heading" class="font-mono text-sm">
-        <span class="text-accent">##</span> experience
+      <h2 id="experience-heading" class="text-2xl">
+        Experience
       </h2>
-      <ul class="mt-2 space-y-1 text-sm">
+      <ul class="mt-1 space-y-0 text-xs">
         {experience.map((job) => (
           <li class="flex flex-wrap justify-between gap-x-4">
             <span>
-              <strong class="font-semibold">{job.title}</strong>, {job.org}
+              <strong>{job.title}</strong>, {job.org}
             </span>
-            <span class="text-muted font-mono text-xs leading-5">{job.dates}</span>
+            <span class="text-muted text-xs leading-5">{job.dates}</span>
           </li>
         ))}
       </ul>
     </section>
 
     <section aria-labelledby="skills-heading">
-      <h2 id="skills-heading" class="font-mono text-sm">
-        <span class="text-accent">##</span> skills
+      <h2 id="skills-heading" class="text-2xl">
+        Skills
       </h2>
-      <dl class="mt-2 space-y-1 text-sm">
+      <dl class="mt-1 space-y-0 text-xs">
         {skills.map((s) => (
           <div class="sm:flex sm:gap-3">
             <dt class="text-muted shrink-0 sm:w-36">{s.group}</dt>

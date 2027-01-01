@@ -17,6 +17,7 @@ metrics:
   - 146 automated tests, including full games played by bots
 repo: https://github.com/LegendaryBean123/Cards
 demo: https://cards-production-c1b80f70.up.railway.app
+demoLabel: Play Cards
 video: null
 cover: ./cover.png
 coverAlt: The start of a Cambio game on a burgundy pixel-art card table. Three bots, Ada, Bo and Cy, each have four face-down cards, and the player sees two of their own four cards above a Ready button, with the message Remember these.

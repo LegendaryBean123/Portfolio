@@ -13,10 +13,10 @@ const sliders = [
 <section
   id="delay-simulator"
   aria-labelledby="simulator-heading"
-  class="border-border bg-surface mt-8 rounded-lg border p-5"
+  class="border-border bg-surface mt-8 border p-4 sm:p-5"
 >
-  <h2 id="simulator-heading" class="text-lg font-semibold">
-    Try it: delay one plane
+  <h2 id="simulator-heading" class="text-2xl">
+    Delay one plane
   </h2>
   <p class="text-muted mt-1 text-sm">
     One plane flies five flights in a day. Make the first one late and see how far the delay
@@ -28,7 +28,7 @@ const sliders = [
       <div>
         <label for={`sim-${s.id}`} class="flex justify-between gap-3 text-sm">
           {s.label}
-          <span data-value={s.id} class="font-mono whitespace-nowrap">
+          <span data-value={s.id} class="whitespace-nowrap">
             {s.value} min
           </span>
         </label>
@@ -47,33 +47,33 @@ const sliders = [
     ))}
   </div>
 
-  <ol class="mt-5 space-y-3 font-mono text-xs">
+  <ol class="mt-5 space-y-3 text-sm">
     {flights.map((f, i) => (
       <li data-flight data-late={f.late > 0} class="group">
         <div class="flex justify-between">
-          <span>flight {i + 1}</span>
+          <span>Flight {i + 1}</span>
           <span data-label class="text-accent group-data-[late=true]:text-late">
             {f.label}
           </span>
         </div>
-        <div class="bg-bg relative mt-1 h-5 overflow-hidden rounded" aria-hidden="true">
+        <div class="bg-bg relative mt-1 h-5 overflow-hidden" aria-hidden="true">
           <div
             data-actual
-            class="bg-accent group-data-[late=true]:bg-late absolute inset-y-1 rounded-sm motion-safe:transition-[left] motion-safe:duration-200"
+            class="bg-accent group-data-[late=true]:bg-late absolute inset-y-1 motion-safe:transition-[left] motion-safe:duration-200"
             style={{ left: f.actualLeft, width: barWidth }}
           />
           <div
             data-scheduled
-            class="border-muted absolute inset-y-0 rounded-sm border border-dashed motion-safe:transition-[left] motion-safe:duration-200"
+            class="border-muted absolute inset-y-0 border border-dashed motion-safe:transition-[left] motion-safe:duration-200"
             style={{ left: f.scheduledLeft, width: barWidth }}
           />
         </div>
       </li>
     ))}
   </ol>
-  <p class="text-muted mt-3 font-mono text-xs">dashed = scheduled · solid = actual</p>
+  <p class="text-muted mt-3 text-sm">Dashed is scheduled, solid is actual.</p>
 
-  <p data-summary aria-live="polite" class="mt-4 font-semibold">
+  <p data-summary aria-live="polite" class="mt-4">
     {summary}
   </p>
   <p class="text-muted mt-3 text-sm">
