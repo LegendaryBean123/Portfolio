@@ -6,11 +6,12 @@ export const site = {
   role: 'Software engineering, AI and ML internships',
   // Same as `role`, for mid-sentence use ("Looking for ..."), keeping "AI" and "ML" capitalised.
   lookingFor: 'software engineering, AI and ML internships',
-  availability: 'Available any time, mainly summer 2027. Open to relocation and remote work.',
+  availability:
+    'Mainly for summer 2027, but available any time. Open to relocation and remote work.',
   pitch:
-    'Computer science-track freshman at Texas A&M who has shipped C#/.NET code at an Azure startup since high school, and builds ML models and web tools.',
+    "I'm a freshman at Texas A&M, planning to major in computer science. I've worked part-time on C#/.NET software at eCommuny since January 2025. I also build machine learning projects and web tools.",
   description:
-    'Portfolio of Ishaan Bhakta, a computer science-track student at Texas A&M looking for software engineering, AI and ML internships.',
+    'Projects and experience of Ishaan Bhakta, a Texas A&M freshman looking for software engineering, AI and ML internships.',
 } as const;
 
 export const contact = {
@@ -34,20 +35,20 @@ export const sections = [
   {
     category: 'ai',
     href: '/ai',
-    title: 'AI / ML and data',
-    blurb: 'Large public datasets, honest modelling and reproducible pipelines.',
+    title: 'AI, ML and data',
+    blurb: 'A language model engine in C++, and two projects built on large public datasets.',
   },
   {
     category: 'quant',
     href: '/quant',
     title: 'Quantitative finance',
-    blurb: 'Market return and risk analysis.',
+    blurb: 'A dashboard comparing the return and risk of six ETFs with the S&P 500.',
   },
   {
     category: 'games',
     href: '/games',
     title: 'Games',
-    blurb: 'Card games to play in the browser, and chess analytics.',
+    blurb: 'Card games to play in the browser, and statistics for any chess.com player.',
   },
 ] as const;
 
@@ -93,9 +94,9 @@ export const experience = [
     where: 'Remote, part-time',
     dates: 'Jan 2025 – present',
     points: [
-      'Owned the member communications feature from first conversation to release on a multi-tenant HOA platform (C#, .NET 10, Blazor, EF Core, Azure SQL); admins use it to message specific groups of residents.',
-      'Met with HOA board members and admins in requirement-gathering sessions and turned their needs into wireframes.',
-      'Designed and shipped multiple features through senior-engineer code review.',
+      'Built the feature HOA admins use to message specific groups of residents, from gathering requirements to release. It is part of a multi-tenant platform that uses C#, .NET 10, Blazor, EF Core and Azure SQL.',
+      'Met with HOA board members and admins to find out what they needed, then drew wireframes.',
+      'Designed and shipped multiple features, with code review from senior engineers.',
     ],
   },
   {
@@ -104,8 +105,8 @@ export const experience = [
     where: 'Galveston, TX · faculty advisor: Dr. Guanyu Tian',
     dates: 'Aug 2026 – present',
     points: [
-      "Learned KiCad to design one board that merges the prototype's motor driver, power and wireless modules.",
-      'Wrote the project plan (scope, deliverables, timeline) as a freshman; now scoping a cloud backend for remote control.',
+      "Learned KiCad to design one board that combines the prototype's motor driver, power and wireless modules.",
+      'Wrote the project plan, covering scope, deliverables and timeline. Now scoping a cloud backend for remote control.',
     ],
   },
 ] as const;

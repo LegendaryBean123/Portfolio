@@ -3,7 +3,7 @@ title: tinyLLM
 headline: A language model engine in C++ with no ML libraries, checked step by step against PyTorch
 slug: tinyllm
 category: ai
-summary: A CPU inference engine written from scratch in C++20. It loads pretrained Llama-style models, including GGUF files, and generates text using only the C++ standard library and the Windows API.
+summary: Runs Llama-style language models on a CPU. I wrote it from scratch in C++20, using only the C++ standard library and the Windows API. It can also read some GGUF files.
 featured: true
 order: 1
 role: Solo project
@@ -29,8 +29,8 @@ next:
 
 Most programs that run a language model leave the hard parts to a library. I built tinyLLM to
 understand how language models work below that level: reading the weights, splitting text into
-tokens, running the transformer and choosing the next word. Two questions guided it. How do you prove
-that a from-scratch version is correct, and what limits its speed on an ordinary laptop?
+tokens, running the transformer and choosing the next word. Two questions guided it. How do you
+prove that a from-scratch version is correct, and what limits its speed on an ordinary laptop?
 
 ## Approach
 
@@ -46,12 +46,13 @@ that a from-scratch version is correct, and what limits its speed on an ordinary
 
 ## Results
 
-- **Correct:** 200 of 200 generated tokens match PyTorch on two models, and 100 of 100 match llama.cpp
-  on SmolLM2-135M at full precision.
+- **Correct:** 200 of 200 generated tokens match PyTorch on two models, and 100 of 100 match
+  llama.cpp on SmolLM2-135M at full precision.
 - **Faster than where it started:** on a 110-million-parameter model, generation rose from 17 to 239
-  tokens per second, 80% of what the laptop's memory bandwidth allows. With 4-bit weights it reached 914.
-- **Smaller weights cost some quality.** On SmolLM2-135M, perplexity (lower is better) rose 1.0% with
-  8-bit weights and 20.5% with 4-bit.
+  tokens per second, 80% of what the laptop's memory bandwidth allows. With 4-bit weights it reached
+  914.
+- **Smaller weights cost some quality.** On SmolLM2-135M, perplexity (lower is better) rose 1.0%
+  with 8-bit weights and 20.5% with 4-bit.
 
 Against llama.cpp's CPU build, using the same SmolLM2-135M files and 12 threads:
 
@@ -74,14 +75,15 @@ sentences, so I tested each step instead of reading the text. One planted bug wa
 15-million-parameter model and only showed up on the smallest one, which uses a feature the larger
 model doesn't.
 
-**Find out why a test fails before loosening it.** One step missed its error limit, but PyTorch missed
-the same limit against a more precise version of itself. The measurement was wrong, not the code.
+**Find out why a test fails before loosening it.** One step missed its error limit, but PyTorch
+missed the same limit against a more precise version of itself. The measurement was wrong, not the
+code.
 
 **Profile before optimizing.** At first tinyLLM ran well behind llama.cpp, and I expected the matrix
 code to be the reason. The profile showed attention taking 38% of the time on full-precision prompts
 for very little arithmetic, so I fixed that first.
 
 **One coincidence isn't a cause.** When speeds dropped, I blamed the laptop's battery and made the
-benchmarks refuse to run on it. Later it ran slowly while plugged in and at full speed on battery. The
-benchmarks now measure memory bandwidth before and after each run, which shows the slowdown directly. I
-still don't know the real cause.
+benchmarks refuse to run on it. Later it ran slowly while plugged in and at full speed on battery.
+The benchmarks now measure memory bandwidth before and after each run, which shows the slowdown
+directly. I still don't know the real cause.

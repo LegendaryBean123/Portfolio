@@ -3,7 +3,7 @@ title: Cards
 headline: Play Blackjack, Klondike and Cambio in the browser, or Cambio online with friends
 slug: cards
 category: games
-summary: A pixel-art card game site with single-player Blackjack, Klondike Solitaire and Cambio, plus private online rooms where friends join Cambio by code or link, without accounts.
+summary: Single-player Blackjack, Klondike Solitaire and Cambio, plus private online rooms where friends can join a game of Cambio with a code or link. No accounts needed.
 featured: false
 order: 6
 role: Solo project
@@ -32,13 +32,15 @@ next:
 
 I wanted a place to play card games with friends in the browser, with no accounts to create. The
 hardest of the three games to put online is Cambio, a memory game where the lowest total wins. Most
-cards are face down, and anyone can "snap" a matching card at any moment, even out of turn. An online
-version has to keep those cards secret and be fair when two people act at almost the same time.
+cards are face down, and anyone can "snap" a matching card at any moment, even out of turn. An
+online version has to keep those cards secret and be fair when two people act at almost the same
+time.
 
 ## Approach
 
-- Wrote each game's rules as plain TypeScript with no screens, timers or networking. The browser uses
-  them for single-player games, and the **same Cambio rules run on the server** for online ones.
+- Wrote each game's rules as plain TypeScript with no screens, timers or networking. The browser
+  uses them for single-player games, and the **same Cambio rules run on the server** for online
+  ones.
 - Gave every player, including bots, a view with only what they are allowed to know. Bots remember
   cards they have been shown, and easier bots forget sooner.
 - Built a Node WebSocket server that holds the deck, checks every move and sends each player only
@@ -51,25 +53,25 @@ version has to keep those cards secret and be fair when two people act at almost
 
 ## Results
 
-- **Playable now:** Blackjack with play-money chips, Klondike with drag and drop and undo, and Cambio
-  against one to three bots at three skill levels.
+- **Playable now:** Blackjack with play-money chips, Klondike with drag and drop and undo, and
+  Cambio against one to three bots at three skill levels.
 - **Online Cambio works** for two to four players, who join with a four-letter code or a link.
-- **Tested:** 146 tests cover the rules, the bots and the rooms. Some play complete Cambio games with
-  bots, and others check that hidden cards never reach the wrong player.
+- **Tested:** 146 tests cover the rules, the bots and the rooms. Some play complete Cambio games
+  with bots, and others check that hidden cards never reach the wrong player.
 
 The live game runs on a free plan that sleeps when idle, so the first visit may take a few seconds.
 Rooms are kept in memory, so updating the server closes any that are open.
 
 ## What I learned
 
-**Being late isn't the same as being wrong.** A wrong snap costs a penalty card, but online, a correct
-snap can arrive just after the discard has changed. Each move now says which version of the table the
-player was looking at. If the card they meant to match is gone, the server drops the snap without a
-penalty.
+**Being late isn't the same as being wrong.** A wrong snap costs a penalty card, but online, a
+correct snap can arrive just after the discard has changed. Each move now says which version of the
+table the player was looking at. If the card they meant to match is gone, the server drops the snap
+without a penalty.
 
 **Keep secrets on the server.** Hiding a card on screen isn't enough if the browser has already
 received it. Sending each player only their own view solves that, and it keeps the bots honest too,
 because they get the same view a person would.
 
-**Separate the rules from everything else.** Because the rules never touch the screen or the network,
-moving Cambio online didn't mean writing the game a second time.
+**Separate the rules from everything else.** Because the rules never touch the screen or the
+network, moving Cambio online didn't mean writing the game a second time.
