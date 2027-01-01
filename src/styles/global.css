@@ -89,6 +89,49 @@
     @apply underline-offset-4;
   }
 
+  /* Square sliders and checkboxes to match the pixel art. */
+  input[type='range'] {
+    appearance: none;
+    background: linear-gradient(var(--border), var(--border)) center / 100% 4px no-repeat;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 24px;
+    border: 2px solid var(--bg);
+    background: var(--accent);
+  }
+  input[type='range']::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 16px;
+    height: 24px;
+    border: 2px solid var(--bg);
+    border-radius: 0;
+    background: var(--accent);
+  }
+  input[type='checkbox'] {
+    appearance: none;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+  }
+  input[type='checkbox']:checked {
+    background: var(--accent) content-box;
+    padding: 3px;
+  }
+  input[type='checkbox']:disabled {
+    opacity: 0.5;
+  }
+  /* High-contrast modes drop backgrounds, which would hide the checked state. */
+  @media (forced-colors: active) {
+    input[type='range'],
+    input[type='checkbox'] {
+      appearance: auto;
+    }
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
