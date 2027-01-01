@@ -47,7 +47,7 @@ export const sections = [
     category: 'games',
     href: '/games',
     title: 'Games',
-    blurb: 'Chess analytics now; a playable game is next.',
+    blurb: 'Card games to play in the browser, and chess analytics.',
   },
 ] as const;
 

@@ -57,10 +57,11 @@ const alsoCalled: Partial<Record<Skill, string[]>> = {
   'C++': ['C++20'],
   quantization: ['Quantization'],
 };
-// tinyLLM is an LLM inference engine, and its write-up credits Claude Code; neither is in its `tech`.
+// tinyLLM is an LLM inference engine, and the tinyLLM and Cards write-ups credit Claude Code; neither
+// skill is in their `tech`.
 const usedWithoutListing: Partial<Record<Skill, string[]>> = {
   'LLM inference': ['tinyllm'],
-  'Claude Code': ['tinyllm'],
+  'Claude Code': ['tinyllm', 'cards'],
 };
 
 /** Projects (matched on their `tech` list), then work and courses, where a skill was used. */
