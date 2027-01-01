@@ -30,6 +30,8 @@ src/
   pages/               One file per route; [review].astro is a dev-only design review board
   styles/              global.css: Tailwind, color tokens for dark/light themes, prose styles
   assets/share/        Link-preview pictures, one per page, made by scripts/build_share_images.mjs
+  assets/background/   Day and night pixel art, made by scripts/build_background.mjs
+  assets/fonts/        VT323, the site's font, and its licence
 public/                Static files served as-is (favicon, resume.pdf, staticwebapp.config.json)
 .github/workflows/     CI/CD for Azure Static Web Apps
 ```
@@ -45,7 +47,9 @@ public/                Static files served as-is (favicon, resume.pdf, staticweb
 - **Vercel (secondary copy).** Connected to the repo; deploys every push and pull request
   automatically. Pages carry a canonical link to the Azure address.
 - **Share images.** After adding a project or changing a title, headline or cover, run
-  `node scripts/build_share_images.mjs` and commit the result. A page without its own image uses
-  `public/og.png`.
+  `node scripts/build_share_images.mjs` and commit the result. The home page, and any page
+  without its own image, uses `public/og.png`, which the same script draws.
+- **Background.** `node scripts/build_background.mjs` draws the day and night pixel art. Run the share
+  image script after it, because those pictures use the night background.
 - **Design review.** With `npm run dev` running, open http://localhost:4321/design-review to see
   every page at phone and desktop widths in both themes. It is never built for production.
