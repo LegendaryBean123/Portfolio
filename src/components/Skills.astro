@@ -1,5 +1,6 @@
 ---
 // The home-page skills list. A skill is a button only if there is something to show for it.
+import ExternalIcon from './ExternalIcon.astro';
 import { skills } from '../data/site';
 import { getProjects } from '../lib/projects';
 import { evidenceFor } from '../lib/skills';
@@ -40,11 +41,7 @@ const linked = groups.flatMap((g) => g.items).filter((s) => s.evidence.length > 
       </>
     ))}
   </dl>
-  <div
-    data-panel
-    aria-live="polite"
-    class="border-border bg-surface mt-5 rounded-lg border p-4 text-sm"
-  >
+  <div data-panel aria-live="polite" class="border-border bg-surface mt-5 border p-4 text-sm">
     <p data-hint class="text-muted">
       Choose an underlined skill to see where I've used it.
     </p>
@@ -56,9 +53,9 @@ const linked = groups.flatMap((g) => g.items).filter((s) => s.evidence.length > 
         <ul class="mt-2 space-y-2">
           {evidence.map((e) => (
             <li>
-              <a href={e.href} class="text-accent font-semibold hover:underline">
+              <a href={e.href} class="text-accent hover:underline">
                 {e.label}
-                {e.href.startsWith('http') && ' ↗'}
+                {e.href.startsWith('http') && <ExternalIcon />}
               </a>
               <span class="text-muted block">{e.detail}</span>
             </li>

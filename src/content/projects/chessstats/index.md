@@ -16,6 +16,7 @@ metrics:
   - ETag caching cuts repeat runs to about 2 API calls
 repo: https://github.com/LegendaryBean123/ChessProject
 demo: https://legendarybean123.github.io/ChessProject/
+demoLabel: Look up a chess player
 video: null
 cover: ./cover.jpg
 coverAlt: The chessstats web report in its terminal theme, showing a player's record, score, current ratings, best and worst openings, a rating-over-time chart and most-played openings as White.

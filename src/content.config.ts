@@ -27,6 +27,8 @@ const projects = defineCollection({
       metrics: z.array(z.string()).min(1),
       repo: z.url(),
       demo: z.url().nullable(),
+      // Says what the demo button opens, e.g. "Play Cards".
+      demoLabel: z.string().default('Open the demo'),
       video: z.url().nullable(),
       cover: image(),
       coverAlt: z.string().min(1),

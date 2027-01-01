@@ -13,78 +13,51 @@ const countFor = (category: string) => all.filter((p) => p.data.category === cat
 
 <BaseLayout>
   <section aria-labelledby="hero-heading" class="space-y-5">
-    <p class="text-accent font-mono text-sm">$ whoami</p>
-    <h1 id="hero-heading" class="text-4xl font-bold tracking-tight sm:text-5xl">
+    <h1 id="hero-heading" class="text-4xl sm:text-5xl">
       Hi, I'm {site.name}.
     </h1>
     <p class="text-xl">Looking for {site.lookingFor}.</p>
-    <p class="font-mono text-sm">{site.availability}</p>
-    <p class="text-muted max-w-2xl">{site.pitch}</p>
-    <ul class="flex flex-wrap gap-3 pt-2 font-mono text-sm">
+    <p>{site.availability}</p>
+    <p class="text-muted">{site.pitch}</p>
+    <ul class="flex flex-wrap gap-3 pt-2">
       <li>
         <a
           href={contact.resume}
-          class="bg-accent text-bg inline-block rounded px-4 py-2 font-semibold no-underline hover:opacity-90"
+          class="bg-accent text-bg border-accent inline-block border px-4 py-2 no-underline hover:opacity-90"
         >
-          ./resume.pdf
+          Resume (PDF)
         </a>
       </li>
       <li>
         <a
           href={`mailto:${contact.email}`}
-          class="border-border hover:border-accent inline-block rounded border px-4 py-2 no-underline"
+          class="border-border hover:border-accent inline-block border px-4 py-2 no-underline"
         >
-          email
+          Email
         </a>
       </li>
       <li>
         <a
           href={contact.github}
-          class="border-border hover:border-accent inline-block rounded border px-4 py-2 no-underline"
+          class="border-border hover:border-accent inline-block border px-4 py-2 no-underline"
         >
-          github
+          GitHub
         </a>
       </li>
       <li>
         <a
           href={contact.linkedin}
-          class="border-border hover:border-accent inline-block rounded border px-4 py-2 no-underline"
+          class="border-border hover:border-accent inline-block border px-4 py-2 no-underline"
         >
-          linkedin
+          LinkedIn
         </a>
       </li>
     </ul>
-    <HeroTerminal />
   </section>
 
-  <section aria-labelledby="experience-heading" class="mt-16">
-    <h2 id="experience-heading" class="font-mono text-sm">
-      <span class="text-accent">##</span> experience
-    </h2>
-    <!-- Only the lead point of each job; the About page has the rest. -->
-    <ol class="mt-5 space-y-6">
-      {experience.map((job) => (
-        <li>
-          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-            <h3 class="font-semibold">
-              {job.title}, {job.org}
-            </h3>
-            <p class="text-muted font-mono text-xs">{job.dates}</p>
-          </div>
-          <p class="text-muted mt-1 text-sm">{job.points[0]}</p>
-        </li>
-      ))}
-    </ol>
-    <p class="mt-5 font-mono text-sm">
-      <a href="/about#experience" class="text-accent hover:underline">
-        full experience →
-      </a>
-    </p>
-  </section>
-
-  <section aria-labelledby="featured-heading" class="mt-16">
-    <h2 id="featured-heading" class="font-mono text-sm">
-      <span class="text-accent">##</span> featured projects
+  <section aria-labelledby="featured-heading" class="mt-14">
+    <h2 id="featured-heading" class="text-3xl">
+      Projects
     </h2>
     <ul class="mt-5 space-y-6">
       {featured.map((project) => (
@@ -95,52 +68,66 @@ const countFor = (category: string) => all.filter((p) => p.data.category === cat
     </ul>
   </section>
 
-  <section aria-labelledby="sections-heading" class="mt-16">
-    <h2 id="sections-heading" class="font-mono text-sm">
-      <span class="text-accent">##</span> browse by area
+  <section aria-labelledby="sections-heading" class="mt-14">
+    <h2 id="sections-heading" class="text-3xl">
+      Projects by topic
     </h2>
-    <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+    <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-2">
       {sections.map((s) => (
         <li>
-          <a
-            href={s.href}
-            class="border-border bg-surface hover:border-accent block h-full rounded-lg border p-4 no-underline transition-colors"
-          >
-            <span class="text-accent font-mono text-sm">{s.href}</span>
-            <span class="mt-1 block font-semibold">{s.title}</span>
-            <span class="text-muted mt-1 block text-sm">{s.blurb}</span>
-            <span class="text-muted mt-3 block font-mono text-xs">
-              {countFor(s.category)} project{countFor(s.category) === 1 ? '' : 's'} →
-            </span>
-          </a>
+          <a href={s.href} class="text-accent underline">
+            {s.title}
+          </a>{' '}
+          ({countFor(s.category)})
         </li>
       ))}
     </ul>
   </section>
 
-  <section aria-labelledby="skills-heading" class="mt-16">
-    <h2 id="skills-heading" class="font-mono text-sm">
-      <span class="text-accent">##</span> skills
+  <div class="mt-14">
+    <HeroTerminal />
+  </div>
+
+  <section aria-labelledby="experience-heading" class="mt-14">
+    <h2 id="experience-heading" class="text-3xl">
+      Experience
+    </h2>
+    <!-- Only the lead point of each job; the About page has the rest. -->
+    <ol class="mt-5 space-y-6">
+      {experience.map((job) => (
+        <li>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 class="text-lg">
+              {job.title}, {job.org}
+            </h3>
+            <p class="text-muted text-sm">{job.dates}</p>
+          </div>
+          <p class="text-muted mt-1">{job.points[0]}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-5">
+      <a href="/about#experience" class="text-accent underline">
+        More about my experience
+      </a>
+    </p>
+  </section>
+
+  <section aria-labelledby="skills-heading" class="mt-14">
+    <h2 id="skills-heading" class="text-3xl">
+      Skills
     </h2>
     <Skills />
   </section>
 
-  <section aria-labelledby="contact-heading" class="border-border mt-16 rounded-lg border p-6">
-    <h2 id="contact-heading" class="font-mono text-sm">
-      <span class="text-accent">##</span> contact
+  <section aria-labelledby="contact-heading" class="mt-14">
+    <h2 id="contact-heading" class="text-3xl">
+      Email me
     </h2>
     <p class="mt-3">
-      The fastest way to reach me is email:{' '}
       <a href={`mailto:${contact.email}`} class="text-accent underline">
         {contact.email}
       </a>
-    </p>
-    <p class="text-muted mt-2 text-sm">
-      Or see the{' '}
-      <a href="/about" class="underline">
-        about page
-      </a>{' '}
-      for my experience and resume.
     </p>
   </section>
 </BaseLayout>

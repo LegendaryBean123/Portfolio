@@ -16,6 +16,7 @@ metrics:
   - Bonds stopped hedging stocks in 2022
 repo: https://github.com/LegendaryBean123/Quant
 demo: https://financialdashboard-jjtsqc3nqnzpk66dxp5m9a.streamlit.app/
+demoLabel: Open the dashboard
 video: null
 cover: ./cover.jpeg
 coverAlt: Dashboard overview showing headline cards for highest return (QQQ), worst drawdown (TLT) and best Sharpe ratio, above a cumulative return chart for seven funds from 2016 to 2026.

@@ -1,5 +1,12 @@
 @import 'tailwindcss';
 
+/* Served from this site, not Google. Licence: assets/fonts/OFL.txt. Preloaded in BaseLayout. */
+@font-face {
+  font-family: 'VT323';
+  src: url('../assets/fonts/VT323.woff2') format('woff2');
+  font-display: swap;
+}
+
 /*
   Design tokens. Colors are CSS variables so the theme toggle only has to change one
   attribute (data-theme on <html>). Dark is the default; light overrides it.
@@ -8,24 +15,24 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0d1117;
-  --surface: #161b22;
-  --border: #30363d;
+  --bg: #0f1629;
+  --surface: #18213b;
+  --border: #6475a3;
   --fg: #e6edf3;
-  --muted: #9da7b3;
-  --accent: #3fb950;
-  --late: #d29922;
+  --muted: #a9b5cf;
+  --accent: #56c96a;
+  --late: #e0a93a;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #ffffff;
-  --surface: #f6f8fa;
-  --border: #d0d7de;
-  --fg: #1f2328;
-  --muted: #59636e;
-  --accent: #1a7f37;
-  --late: #9a6700;
+  --bg: #fbf3dc;
+  --surface: #f3e6c3;
+  --border: #6b4d36;
+  --fg: #2b2118;
+  --muted: #5e4d3c;
+  --accent: #1b6632;
+  --late: #8a4b00;
 }
 
 /* Expose the variables as Tailwind colors: bg-bg, text-fg, text-muted, border-border, etc. */
@@ -39,16 +46,43 @@
   --color-late: var(--late);
 }
 
-/* System font stacks only: no web-font download, which keeps first load fast. */
+/*
+  One pixel font for everything. Its letters are small for their size, so each step is larger than
+  Tailwind's default. It has a single weight: use size or color for emphasis, not font-bold.
+*/
 @theme {
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono:
-    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-sans: 'VT323', ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: var(--font-sans);
+  --text-xs: 1.125rem;
+  --text-xs--line-height: 1.3;
+  --text-sm: 1.25rem;
+  --text-sm--line-height: 1.3;
+  --text-base: 1.375rem;
+  --text-base--line-height: 1.35;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.35;
+  --text-xl: 1.625rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 1;
+  --text-5xl: 4rem;
+  --text-5xl--line-height: 1;
+  --default-border-width: 2px;
 }
 
 @layer base {
   html {
-    @apply bg-bg text-fg font-sans antialiased;
+    @apply bg-bg text-fg font-sans;
+    font-variant-ligatures: none; /* its joined "fi" is hard to read */
+    font-synthesis: none; /* no smeared fake bold or italic */
+  }
+
+  body {
+    @apply text-base;
   }
 
   a {
@@ -93,14 +127,10 @@ body::before {
 */
 @layer components {
   .prose {
-    @apply max-w-none leading-relaxed;
+    @apply max-w-none;
   }
   .prose :where(h2):not(:where(.not-prose *)) {
-    @apply mt-10 mb-3 text-xl font-semibold tracking-tight;
-  }
-  .prose :where(h2):not(:where(.not-prose *))::before {
-    content: '## ';
-    @apply text-accent font-mono font-normal;
+    @apply mt-10 mb-3 text-3xl;
   }
   .prose > :where(h2):first-child {
     @apply mt-0;
@@ -122,13 +152,13 @@ body::before {
     @apply text-left;
   }
   .prose :where(strong):not(:where(.not-prose *)) {
-    @apply text-fg font-semibold;
+    @apply text-accent font-normal;
   }
   .prose :where(a):not(:where(.not-prose *)) {
     @apply text-accent underline;
   }
   .prose :where(code):not(:where(.not-prose *)) {
-    @apply bg-surface border-border rounded border px-1 py-0.5 font-mono text-[0.85em];
+    @apply bg-surface border-border border px-1 py-0.5;
   }
 }
 
