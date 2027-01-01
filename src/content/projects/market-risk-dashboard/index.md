@@ -3,7 +3,7 @@ title: Financial market & risk dashboard
 headline: Long-term bonds fell 48% from 2020 to 2023, a bigger drop than any stock fund compared
 slug: market-risk-dashboard
 category: quant
-summary: An interactive dashboard comparing the return and risk of six ETFs with the S&P 500 over the past decade.
+summary: Compares the return and risk of six ETFs with the S&P 500 over the past decade.
 featured: true
 order: 4
 role: Solo project
@@ -27,10 +27,10 @@ next: []
 
 ## Problem
 
-Most people judge an investment by its return alone. That leaves out how much risk was taken to get
-it, and whether it still spread risk when markets fell. The dashboard answers four questions an
-investor would ask: which fund returned the most, which had the worst drawdown, whether the best
-return was also the best risk-adjusted return, and how correlations changed under stress.
+Most people judge an investment by its return alone. That leaves out how much risk it took, and
+whether owning several funds still helped when markets fell. The dashboard answers four questions:
+which fund returned the most, which had the worst drawdown, whether the best return was also the
+best risk-adjusted return, and how correlations changed under stress.
 
 ## Approach
 
@@ -47,23 +47,22 @@ return was also the best risk-adjusted return, and how correlations changed unde
 
 Data from January 2016 to December 2026. Numbers change as the data refreshes. Not financial advice.
 
-- **QQQ** returned the most (+568%) and also had the best Sharpe ratio (**0.78**), so its extra
-  volatility was paid for.
+- **QQQ** returned the most (+568%) and also had the best Sharpe ratio (**0.78**), so investors were
+  paid for its extra volatility.
 - **TLT**, the long-bond fund, had the worst drawdown (**−48%**), a bigger fall than any stock fund.
-- Average correlation rose from **0.34 to 0.44** in market stress, just when diversification matters
+- Average correlation rose from **0.34 to 0.44** in market stress, when diversification matters
   most.
 - Bonds hedged stocks in the 2018 and 2020 sell-offs but **stopped hedging in 2022**.
 
 ## What I learned
 
-Building this dashboard taught me that a return number means very little on its own. To compare
-funds fairly I had to implement the standard risk measures myself — annualised volatility, maximum
-drawdown, Sharpe and Sortino ratios, beta and alpha — and write unit tests to check each formula
-against values I could work out by hand. The data told me things I didn't expect: TLT, the bond fund
-most people treat as the safe option, had a worse drawdown (−48%) than any of the stock funds, and
-bonds stopped working as a hedge in 2022, when their correlation with stocks moved from −0.50 to
-about zero. Comparing correlations in calm and stressed markets showed me that diversification
-weakens exactly when you need it most.
+A return number means very little on its own. To compare funds fairly, I wrote the standard risk
+measures myself (annualized volatility, maximum drawdown, Sharpe and Sortino ratios, beta and alpha)
+and checked each formula in unit tests against values I could work out by hand. The data told me
+things I didn't expect: TLT, the bond fund most people treat as the safe option, had a worse
+drawdown (−48%) than any of the stock funds, and bonds stopped working as a hedge in 2022, when
+their correlation with stocks moved from −0.50 to about zero. Comparing correlations in calm and
+stressed markets showed me that diversification weakens exactly when you need it most.
 
 On the engineering side, I learned to cache downloaded data locally so the app doesn't depend on
 Yahoo Finance every time it runs, and I tracked down a "database is locked" error that came from

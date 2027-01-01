@@ -3,7 +3,7 @@ title: chessstats
 headline: See which openings any chess.com player wins with, right in the browser
 slug: chessstats
 category: games
-summary: Statistics for any chess.com player (openings, how games end, clock use, rating trends), available as a CLI, a web report, a desktop app and a static site.
+summary: Shows any chess.com player's openings, how their games end, clock use and rating trends. It runs as a command-line tool, a web report, a desktop app or a website.
 featured: false
 order: 5
 role: Solo project
@@ -13,7 +13,7 @@ tech: [Python, Pyodide / WebAssembly, pywebview, GitHub Pages, pytest]
 metrics:
   - Win/draw/loss rates by opening from a player's full chess.com history
   - Clickable opening tree with an interactive board
-  - ETag caching cuts repeat runs to about 2 API calls
+  - Caching cuts repeat runs to about 2 API calls
 repo: https://github.com/LegendaryBean123/ChessProject
 demo: https://legendarybean123.github.io/ChessProject/
 demoLabel: Look up a chess player
@@ -22,13 +22,13 @@ cover: ./cover.jpg
 coverAlt: The chessstats web report in its terminal theme, showing a player's record, score, current ratings, best and worst openings, a rating-over-time chart and most-played openings as White.
 status: complete
 next:
-  - A chess training website that analyses games played on chess.com, finds patterns in them and suggests improvements.
+  - A chess training website that analyzes games played on chess.com, finds patterns in them and suggests improvements.
 ---
 
 ## Problem
 
-chess.com shows a player's rating, but not the questions players actually ask: which openings do I
-score well with, how do my games end, and do I lose on the clock when I'm ahead?
+chess.com shows your rating, but I had other questions. Which openings do I score well with? How do
+my games end? Do I lose on the clock when I'm ahead?
 
 ## Approach
 
@@ -48,14 +48,14 @@ score well with, how do my games end, and do I lose on the clock when I'm ahead?
 
 ## What I learned
 
-This project taught me how to plan a larger program in phases, where each phase ends with something
-that runs: an API client, then a cache, then parsing, analysis, a command-line report, an opening
-tree, an HTML report and finally a website. Working with the chess.com API meant handling real-world
-limits: I set a proper User-Agent, retried with exponential backoff when the server returned a "too
-many requests" error, and cached each finished month with its ETag so games are never downloaded
-twice. I also found out that data can be subtly misleading. chess.com stores each player's rating
-after the game, so to compare results against what the Elo formula predicts, I had to estimate the
-pre-game rating from the player's previous game at the same speed.
+I learned to plan a larger program in phases that each end with something that runs: an API client,
+then a cache, then parsing, analysis, a command-line report, an opening tree, an HTML report and
+finally a website. Working with the chess.com API meant working within its limits. I set a proper
+User-Agent, retried with exponential backoff when the server returned a "too many requests" error,
+and cached each finished month with its ETag so games are never downloaded twice. The data also had
+a catch: chess.com stores each player's rating after the game, so to compare results against what
+the Elo formula predicts, I had to estimate the pre-game rating from the player's previous game at
+the same speed.
 
 The hardest problem was publishing it: GitHub Pages can't run Python, so I used Pyodide to run my
 Python analysis directly in the visitor's browser, which let anyone look up a player without a
